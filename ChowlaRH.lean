@@ -4,3 +4,4 @@ import ChowlaRH.Chowla
 import ChowlaRH.SignPatterns
 import ChowlaRH.AlmostAll
 import ChowlaRH.FixedShift
+import ChowlaRH.Tent
