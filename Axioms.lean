@@ -21,3 +21,7 @@ open ChowlaRH
 #print axioms ChowlaRH.infinite_pos
 #print axioms ChowlaRH.card_neg_ge
 #print axioms ChowlaRH.card_pos_ge
+#print axioms ChowlaRH.tent_bound
+#print axioms ChowlaRH.half_bound
+#print axioms ChowlaRH.prog_prod_mul_shift
+#print axioms ChowlaRH.half_bound_prog
