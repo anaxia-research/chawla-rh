@@ -42,6 +42,23 @@ The averaged two-point case under the Riemann hypothesis,
 `∑_{h≤N} ∑_{n≤N} λ(n)λ(n+h) ≪ N^{3/2+ε}`, is checked in the companion repository
 [anaxia-research/averaged-chowla-grh](https://github.com/anaxia-research/averaged-chowla-grh).
 
+## Paper, version 2 (`paper/v2/`)
+
+`paper/v2/main.tex` is version 2 of *Chowla Correlations: the One-Half Bound,
+T(2,3,4)-Quadrant Forms and a Barrier for Polynomials*. New in this version
+(paper proofs, not Lean):
+
+| Statement | Where | Status |
+|---|---|---|
+| Vojdanovski's theorem on linear forms (all orders) gives Chowla for all shifts and sign patterns of density `2^-k` in every progression | Cor. 14.2 | conditional on the preprint hexagon:2612.02033v2, which uses an OpenAI preprint |
+| A sign sequence can satisfy every linear-form conclusion and be identically 1 on the values of any polynomial of degree at least 2 | Thm. 14.3 | paper proof |
+| The linear-form conclusions carry no rate of decay | Prop. 14.4 | paper proof |
+
+Chowla's conjecture for polynomials (for example `sum λ(n²+1) = o(x)`) is **not**
+proved; Theorem 14.3 shows that it does not follow from the linear case alone.
+`paper/v2/chowla_checks.py` checks the constructions of Sections 13 and 14
+numerically (`python3 chowla_checks.py`, needs numpy).
+
 ## Hypotheses
 
 * `LittlewoodRH : ∀ ε > 0, MertensBound (1/2 + ε)` — equivalent to RH (first paper, Theorem 1.2).
