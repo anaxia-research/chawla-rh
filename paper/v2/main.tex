@@ -1,0 +1,1048 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{xurl}
+\usepackage[colorlinks=false,hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\raggedbottom
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{conj}[thm]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title[Chowla correlations and a barrier for polynomials]{Chowla Correlations: the One-Half Bound, $T(2,3,4)$--Quadrant Forms and a Barrier for Polynomials}
+\author{Deep Bhattacharjee}
+\address{Formerly, Electro-Gravitational Space Propulsion Laboratory (EGSPL), Bhubaneswar, Odisha 751030, India; formerly, University of Calcutta (Heramba Chandra College), 23/49 Gariahat Road, Golpark, Kolkata 700029, West Bengal, India}
+\email{d.bhattacharjee@erl-forschung.de}
+
+\author{Ushashi Bhattacharya}
+\address{Formerly, National Taiwan University, Taipei 106319, Taiwan}
+\email{rai.bhattacharya.in@gmail.com}
+\subjclass[2020]{11N37 (primary); 11M26, 68V20}
+\keywords{Liouville function, Chowla conjecture, Riemann hypothesis}
+
+
+\begin{document}
+\begin{abstract}
+We give a self-contained account of what the zeros of $\zeta$ and of Dirichlet $L$-functions and the known correlation theorems give for the Chowla correlations of the Liouville function $\lambda$, and of what they do not give. With natural averages and using only the ordinary two-point theorem, every pair $(\lambda(n),\lambda(n+h))$ takes each of its four values with density $1/4$, correlations along progressions of shifts have all their limit points in $[-\frac12,\frac12]$, a bound that is sharp for the positivity method, and with $k-1$ shifts fixed the correlations are small for all but boundedly many values of the last. Combined with Vojdanovski's theorem on products of linear forms, every sign pattern of $\lambda$ along shifts of every length $k$ has natural density $2^{-k}$. Through Bhattacharjee's $T(2,3,4)$--Quadrant forms, a Lorentzian pairing on dilated correlations and the BB-$p$ objects we construct stationary sign processes that attain the extremal values, and we prove that the conclusions for linear forms do not imply Chowla's conjecture for any polynomial of degree at least two: a sign sequence can satisfy all of them and be constant on the values of the polynomial.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+The Liouville function $\lambda(n)=(-1)^{\Omega(n)}$, where $\Omega(n)$ counts the prime factors of $n$ with multiplicity, is the simplest arithmetic function whose sign carries the whole difficulty of the distribution of primes. The prime number theorem is equivalent to $\sum_{n\le x}\lambda(n)=o(x)$, and the Riemann hypothesis, by a classical argument that we give in full in Section~\ref{sec:rh} (see \cite[Chapter~XIV]{Tit86}), is equivalent to $\sum_{n\le x}\lambda(n)\ll_\varepsilon x^{1/2+\varepsilon}$. In 1965 Chowla \cite{Cho65} proposed that $\lambda$ should behave like a random sequence of signs in a much stronger sense; its relation to Selberg's parity phenomenon is described in \cite{FI10}, and its dynamical form, Sarnak's conjecture, in \cite{Sar11}.
+
+\begin{conj}[Chowla]\label{conj:chowla}
+For every $k\ge1$ and all distinct non-negative integers $h_1,\dots,h_k$,
+\begin{equation}\label{eq:chowla}
+\frac1N\sum_{n\le N}\lambda(n+h_1)\lambda(n+h_2)\cdots\lambda(n+h_k)\longrightarrow 0\qquad(N\to\infty).
+\end{equation}
+\end{conj}
+
+The logarithmic form of the conjecture replaces the Cesàro average $\frac1N\sum_{n\le N}$ by $\frac{1}{\log N}\sum_{n\le N}\frac1n$.\footnote{Precisely, we use the normalised weighted mean $\big(\sum_{n\le N}w_n f(n)\big)/\sum_{n\le N}w_n$ with $w_n=1/n$. Since $\sum_{n\le N}1/n=\log N+O(1)$, this is the same as dividing by $\log N$. The logarithmic mean is weaker than the Cesàro mean: by partial summation, a Cesàro mean that tends to zero forces the logarithmic mean to tend to zero, but the converse fails for general bounded sequences. The logarithmic averages are much more convenient for the entropy methods of \cite{Tao16,TT18,TT19}.} The case $k=1$ is the prime number theorem. The case $k\ge2$ is a statement about additive shifts of a multiplicative function, and it is here that the Riemann hypothesis, which is a statement about the multiplicative structure of $\lambda$, loses its grip. The purpose of this paper is to make that boundary exact: to prove in full what the zeros of $\zeta$ and of Dirichlet $L$-functions do give, to combine it with the strongest unconditional theorems, and to check every elementary step by machine.
+
+\subsection{Results}
+Write $L(x)=\sum_{n\le x}\lambda(n)$ and $M(x)=\sum_{n\le x}\mu(n)$.
+
+\begin{thm}\label{thm:A}
+The following are equivalent.
+\begin{enumerate}
+\item The Riemann hypothesis.
+\item $M(x)\ll_\varepsilon x^{1/2+\varepsilon}$ for every $\varepsilon>0$.
+\item $L(x)\ll_\varepsilon x^{1/2+\varepsilon}$ for every $\varepsilon>0$.
+\end{enumerate}
+Moreover, for every $\theta>1/2$ and every $C$, the bound $|M(N)|\le CN^\theta$ for all $N$ implies $|L(N)|\le C\zeta(2\theta)N^\theta$ for all $N$.
+\end{thm}
+
+\begin{cor}[one-point Chowla with square-root saving]\label{cor:onepoint}
+Assume the Riemann hypothesis. Then for every $\varepsilon>0$, uniformly in $0\le h\le N$,
+\[
+\frac1N\sum_{n\le N}\lambda(n+h)\ll_\varepsilon N^{-1/2+\varepsilon}.
+\]
+\end{cor}
+
+\begin{thm}\label{thm:B}
+Assume the generalised Riemann hypothesis for all Dirichlet $L$-functions. For every $\varepsilon>0$, uniformly in $q\ge1$, $(a,q)=1$ and $x\ge1$,
+\[
+\sum_{\substack{n\le x\\ n\equiv a\ (\mathrm{mod}\ q)}}\lambda(n)\ll_\varepsilon q^{\varepsilon}x^{1/2+\varepsilon}.
+\]
+\end{thm}
+
+For a finite set $H\subset\N$ of shifts and signs $\epsilon=(\epsilon_h)_{h\in H}\in\{\pm1\}^H$ we say that $n$ has pattern $(H,\epsilon)$ if $\lambda(n+h)=\epsilon_h$ for every $h\in H$.
+
+\begin{thm}[sign patterns from correlations]\label{thm:C}
+Let $(w_n)_{n\ge1}$ be positive weights and let $\E^w_N f=\sum_{n\le N}w_nf(n)\big/\sum_{n\le N}w_n$. Let $H$ be a finite set of shifts with $|H|=k$. If
+$\E^w_N\prod_{h\in S}\lambda(n+h)\to0$ for every non-empty $S\subseteq H$, then for every $\epsilon\in\{\pm1\}^H$
+\[
+\E^w_N\,\mathbf 1\big[n\text{ has pattern }(H,\epsilon)\big]\longrightarrow 2^{-k}.
+\]
+\end{thm}
+
+\begin{cor}\label{cor:three}
+Every sign pattern of length $k\le3$ occurs among $(\lambda(n+h))_{h\in H}$ with logarithmic density $2^{-k}$. Under the Riemann hypothesis, each single sign $\lambda(n+h)=\pm1$ occurs with natural density $1/2$, with error $O_\varepsilon(N^{-1/2+\varepsilon})$.
+\end{cor}
+
+\begin{thm}[Chowla for almost all shifts]\label{thm:D}
+Let $k\ge1$ and $\delta>0$. There is $H_0$ such that for every $H\ge H_0$ there is $X_0(H)$ with the following property. For every $X\ge X_0(H)$, all but at most $\delta H^k$ tuples $h=(h_1,\dots,h_k)\in\{1,\dots,H\}^k$ satisfy
+\[
+\left|\frac1X\#\big\{n\le X:\ \lambda(n+h_i)=\epsilon_i\ (1\le i\le k)\big\}-2^{-k}\right|\le\delta
+\qquad\text{for every }\epsilon\in\{\pm1\}^k.
+\]
+\end{thm}
+
+Theorem~\ref{thm:D} is unconditional. It rests on the averaged Chowla theorem of Matomäki, Radziwiłł and Tao \cite{MRT15}, which we combine with the expansion behind Theorem~\ref{thm:C}, a restriction identity for sub-tuples, and Markov's inequality; Section~\ref{sec:almostall} gives the proof. It says that Conjecture~\ref{conj:chowla}, in its sign-pattern form, holds at every order for all but a proportion $\delta$ of shift tuples, with natural (not logarithmic) averages.
+
+Two further results concern fixed shifts with natural averages. The first combines Theorem~\ref{thm:C} with the ordinary two-point theorem of \cite{OAI26}, which settles Conjecture~\ref{conj:chowla} for $k=2$.
+
+\begin{cor}[two-point patterns]\label{cor:twopoint}
+For every $h\ge1$ and all $e_1,e_2\in\{\pm1\}$,
+\[
+\frac1N\#\{n\le N:\ \lambda(n)=e_1,\ \lambda(n+h)=e_2\}\longrightarrow\frac14\qquad(N\to\infty).
+\]
+\end{cor}
+
+The second is new at every order $k\ge3$. It fixes all shifts but one and controls the last shift up to a bounded exceptional set.
+
+\begin{thm}[one free shift]\label{thm:F}
+Let $k\ge2$ and fix distinct integers $h_1,\dots,h_{k-1}\ge0$. For $X\ge1$ and $h\ge0$ put
+\[
+f_X(h)=\frac1X\sum_{n\le X}\lambda(n+h_1)\cdots\lambda(n+h_{k-1})\,\lambda(n+h).
+\]
+For every finite set $S$ of non-negative integers, $\limsup_{X\to\infty}\sum_{h\in S}|f_X(h)|^2\le1$. Consequently, for every $\varepsilon\in(0,1]$ and $H\ge1$ there is $X_0$ such that for all $X\ge X_0$
+\[
+\#\{0\le h\le H:\ |f_X(h)|\ge\varepsilon\}\le\varepsilon^{-2}+1 .
+\]
+The same holds with logarithmic averages in place of $\frac1X\sum_{n\le X}$.
+\end{thm}
+
+Theorem~\ref{thm:F} says that for any $k-1$ fixed shifts, Conjecture~\ref{conj:chowla} holds up to $\varepsilon$ for all but at most $\varepsilon^{-2}+1$ positions of the $k$-th shift in any range $[0,H]$, with natural averages. Theorem~\ref{thm:D} allows a positive proportion $\delta H^k$ of bad tuples among all $H^k$; Theorem~\ref{thm:F} allows a bounded number in one coordinate while the other $k-1$ coordinates are arbitrary and fixed. Section~\ref{sec:half} proves that for every $k\ge3$ and $d\ge1$ the natural average of $\lambda(n)\lambda(n+d)\cdots\lambda(n+(k-1)d)$ has all its limit points in $[-\frac12,\frac12]$ (Theorem~\ref{thm:G}), and Sections~\ref{sec:models} and~\ref{sec:tq} give stationary sign processes showing that the constant $\frac12$ is attained.
+
+The first statement of Corollary~\ref{cor:three} combines Theorem~\ref{thm:C} with Tao's logarithmic two-point theorem \cite{Tao16} and the odd-order theorem of Tao and Teräväinen \cite{TT18,TT19}; the consequence itself is implicit in their work, and our contribution is a complete, machine-checked reduction. The implications are summarised in Figure~\ref{fig:map}.
+
+The second half of the paper develops a geometric language for the correlations and proves its basic theorems. Section~\ref{sec:tq} introduces Bhattacharjee's $T(2,3,4)$--Quadrant forms, in which the shifted products are organised by their splittings into blocks together with their prime dilations. We construct a stationary quadratic-phase process that satisfies every splitting relation and every prime dilation exactly and has four-point correlation $\frac1{27}$ (Theorems~\ref{thm:tq4} and~\ref{thm:tq4dil}), and a stationary process with vanishing odd and two-point correlations and four-point correlation $\frac12$ (Theorem~\ref{thm:tq4half}). We prove Bhattacharjee's tent inequality (Proposition~\ref{prop:tent}), which compares the correlations of $\lambda$ with those of an approximating sequence, and compute it exactly for the truncated Liouville functions (Proposition~\ref{prop:trunc}). We then equip the dilated correlations with a Lorentzian pairing and prove the light-cone inequality (Theorem~\ref{thm:index}), the inward-pull theorem (Theorem~\ref{thm:strict}) and the dilation rigidity of even-order correlations (Theorem~\ref{thm:rigid}). Appendix~\ref{app:bbp} constructs the BB-$p$ objects, two maps from the integers to $\mathbb F_p[T]$, and proves that the correlations of the digit object tend to $0$ as $p\to\infty$ (Theorem~\ref{thm:bbp}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rectangle, minimum width=31mm, minimum height=9mm, align=center, font=\small},
+  dbox/.style={draw, dashed, rectangle, minimum width=31mm, minimum height=9mm, align=center, font=\small},
+  lean/.style={-{Latex[length=2.5mm]}, very thick},
+  cite/.style={-{Latex[length=2.5mm]}, thin},
+  node distance=8mm and 9mm]
+\node[box] (rh) {RH};
+\node[box, right=of rh] (m) {$M(x)\ll x^{1/2+\varepsilon}$};
+\node[box, right=of m] (l) {$L(x)\ll x^{1/2+\varepsilon}$};
+\node[box, below=of l] (c1) {Chowla, $k=1$\\ natural, rate $N^{-1/2+\varepsilon}$};
+\node[box, below=of rh] (grh) {GRH};
+\node[box, below=of m] (ap) {$\lambda$ in progressions\\ $\ll q^\varepsilon x^{1/2+\varepsilon}$};
+\node[box, below=of grh] (tao) {Tao: $k=2$, log};
+\node[box, below=of tao] (tt) {Tao--Teräväinen:\\ odd $k$, log};
+\node[box, right=of tt] (pat) {Theorem~\ref{thm:C}:\\ correlations $\Rightarrow$ patterns};
+\node[box, right=of pat] (p3) {all patterns $k\le3$,\\ log density $2^{-k}$};
+\node[box, below=of tt] (mrt) {Matomäki--Radziwiłł--Tao:\\ averaged Chowla};
+\node[box, right=of mrt, minimum width=66mm] (aa) {Theorem~\ref{thm:D}: almost all shifts,\\ every $k$, natural frequency $2^{-k}$};
+\node[box, below=of mrt] (oai) {ordinary two-point\\ theorem \cite{OAI26}};
+\node[box, right=of oai, minimum width=66mm] (bes) {Cor.~\ref{cor:twopoint}: pairs, density $\tfrac14$;\\ Thm.~\ref{thm:F}: one free shift, every $k$};
+\draw[{Latex[length=2.5mm]}-{Latex[length=2.5mm]}, thin] (rh) -- (m);
+\draw[lean] (m) -- (l);
+\draw[cite] (l.north) to[bend right=18] node[above, font=\scriptsize]{Prop.~\ref{prop:converse}} (rh.north);
+\draw[lean] (l) -- (c1);
+\draw[cite] (grh) -- (ap);
+\draw[cite] (tao) -- (pat);
+\draw[cite] (tt) -- (pat);
+\draw[lean] (pat) -- (p3);
+\draw[lean] (mrt) -- (aa);
+\draw[cite] (oai) -- (bes);
+\end{tikzpicture}
+\caption{The implications proved here. Thick arrows are checked in Lean~4 with only the standard axioms; thin arrows are proved in the text; the cited theorems of \cite{MRT15,Tao16,TT18,TT19} enter the thick arrows as named hypotheses.}
+\label{fig:map}
+\end{figure}
+
+\subsection{Linear forms and polynomials}
+Since the first version of this paper, Vojdanovski \cite{Voj26} has proved that the product of $\lambda$ along any fixed collection of pairwise non-proportional affine forms of positive slope has mean zero with natural averages, against any periodic weight (Theorem~\ref{thm:voj} below). His proof reduces the correlation estimates to local Gowers uniformity and proves the latter using, for one prime-sum estimate, the Dirichlet case of the theorem on zeros of Dedekind zeta functions in the preprint \cite{OAI26b}. We do not reprove his theorem; we record in Section~\ref{sec:linear} what it gives together with the reductions of this paper (Corollary~\ref{cor:fullshift}): Conjecture~\ref{conj:chowla} holds at every order, every sign pattern along shifts has natural density $2^{-k}$, and the limit points of Theorem~\ref{thm:G} reduce to $0$. The results of Sections~\ref{sec:kernel}--\ref{sec:tq} do not depend on \cite{Voj26}: they use only the ordinary two-point theorem.
+
+Chowla's conjecture in its original form concerns $\lambda(P(n))$ for every polynomial $P$ that is not a constant multiple of a square \cite{Cho65}, and for irreducible $P$ of degree at least two it is open; for instance $\sum_{n\le x}\lambda(n^{2}+1)=o(x)$ is not known. Theorem~\ref{thm:barrier} shows that this case is not a formal consequence of the linear one: there are sequences of signs that satisfy every conclusion of Theorem~\ref{thm:voj} and are identically $1$ on the values of a given polynomial of degree at least two. A proof of the polynomial conjecture must therefore use the multiplicative structure of $\lambda$ beyond what the linear correlations record. Proposition~\ref{prop:norate} shows in the same way that the linear correlations carry no rate of decay.
+
+\subsection{Formal verification}
+The convolution identities of Section~\ref{sec:kernel}, the transfer bound in Theorem~\ref{thm:A}, Corollary~\ref{cor:onepoint} in its qualitative form, Theorem~\ref{thm:C}, Corollary~\ref{cor:three}, Theorem~\ref{thm:D}, Theorem~\ref{thm:E}, Corollary~\ref{cor:fixed} and Proposition~\ref{prop:tent} are formalised in Lean~4 \cite{dMU21} on top of Mathlib \cite{Mathlib20}, using only the standard axioms. The Riemann hypothesis enters the formal development only through statement (2) of Theorem~\ref{thm:A}, and the theorems of \cite{Tao16,TT18,TT19,MRT15} enter only as explicitly named hypotheses. The formalisation is available in the repository listed under Data availability.
+
+\section{The square kernel}\label{sec:kernel}
+
+All arithmetic functions are functions $\N_{\ge1}\to\Z$ with Dirichlet convolution $(f*g)(n)=\sum_{ab=n}f(a)g(b)$ and unit $\delta(n)=[n=1]$. We write $\mathbf 1(n)=1$, so that $\mu*\mathbf 1=\delta$.
+
+\begin{lem}\label{lem:kernel}
+Let $\sigma=\lambda*\mathbf 1$, that is $\sigma(n)=\sum_{d\mid n}\lambda(d)$. Then $\sigma(n)=1$ if $n$ is a perfect square and $\sigma(n)=0$ otherwise.
+\end{lem}
+
+\begin{proof}
+Both $\lambda$ and $\mathbf 1$ are multiplicative, hence so is $\sigma$.\footnote{If $f,g$ are multiplicative and $(m,n)=1$, every divisor of $mn$ factors uniquely as $ab$ with $a\mid m$, $b\mid n$, so $(f*g)(mn)=\sum_{a\mid m,\,b\mid n}f(ab)\,g\big(\tfrac ma\cdot\tfrac nb\big)=\sum_{a\mid m}f(a)g(\tfrac ma)\sum_{b\mid n}f(b)g(\tfrac nb)=(f*g)(m)\,(f*g)(n)$, because $(a,b)=(m/a,n/b)=1$.} For a prime power,
+\[
+\sigma(p^j)=\sum_{i=0}^{j}\lambda(p^i)=\sum_{i=0}^{j}(-1)^i=\begin{cases}1,& j\text{ even},\\ 0,& j\text{ odd}.\end{cases}
+\]
+If $n=\prod p^{j_p}$, then $\sigma(n)=\prod_p\sigma(p^{j_p})$ is $1$ when every $j_p$ is even, that is when $n=\big(\prod p^{j_p/2}\big)^2$, and $0$ otherwise. Conversely, if $n$ is a square, all exponents are even.
+\end{proof}
+
+\begin{lem}\label{lem:conv}
+$\lambda=\sigma*\mu$, that is $\lambda(n)=\sum_{d^2\mid n}\mu(n/d^2)$. Consequently, for every real $x\ge1$,
+\begin{equation}\label{eq:LM}
+L(x)=\sum_{a\le x}\sigma(a)\,M(x/a)=\sum_{d\le\sqrt x}M\!\left(\frac{x}{d^2}\right).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Convolving $\sigma=\lambda*\mathbf 1$ with $\mu$ and using $\mathbf 1*\mu=\delta$ gives $\sigma*\mu=\lambda$. Summing $\lambda(n)=\sum_{ab=n}\sigma(a)\mu(b)$ over $n\le x$ and grouping by $a$ gives $\sum_{a\le x}\sigma(a)\sum_{b\le x/a}\mu(b)$, which is the first identity. Lemma~\ref{lem:kernel} restricts $a$ to squares $d^2\le x$.
+\end{proof}
+
+\section{The Riemann hypothesis and the summatory Liouville function}\label{sec:rh}
+
+\subsection{The transfer bound}
+
+\begin{prop}\label{prop:transfer}
+Let $\theta>1/2$ and $C\ge0$. If $|M(N)|\le CN^\theta$ for every integer $N\ge0$, then $|L(N)|\le C\zeta(2\theta)N^\theta$ for every integer $N\ge0$.
+\end{prop}
+
+\begin{proof}
+By \eqref{eq:LM} with $x=N$, and since $M(m)$ depends only on $\lfloor m\rfloor$ and $\lfloor N/d^2\rfloor\le N/d^2$,
+\[
+|L(N)|\le\sum_{d^2\le N}C\Big(\frac{N}{d^2}\Big)^{\theta}=CN^\theta\sum_{d^2\le N}d^{-2\theta}\le CN^\theta\sum_{d=1}^\infty d^{-2\theta}=C\zeta(2\theta)N^\theta,
+\]
+and the series converges because $2\theta>1$.
+\end{proof}
+
+In the formal proof the square restriction is not used through the closed formula on the right of \eqref{eq:LM}; instead $|\sigma(a)|\le1$, $\sigma(a)\ne0\Rightarrow a$ is a square, and the map $d\mapsto d^2$ is injective, which together give the same inequality.
+
+\subsection{Littlewood's theorem}
+
+\begin{thm}[Littlewood; see {\cite[\S14.25]{Tit86}}]\label{thm:littlewood}
+If the Riemann hypothesis holds, then $M(x)\ll_\varepsilon x^{1/2+\varepsilon}$ for every $\varepsilon>0$.
+\end{thm}
+
+\begin{proof}
+Fix $\delta\in(0,1/4)$. Under RH, for $\sigma\ge\frac12+\delta$ and $|t|\ge1$,
+\begin{equation}\label{eq:invzeta}
+\frac{1}{\zeta(\sigma+it)}\ll_\delta |t|^{\delta}.
+\end{equation}
+This is \cite[\S14.2]{Tit86}: RH makes $\log\zeta(s)$ holomorphic in $\sigma>1/2$, and the Borel--Carathéodory theorem together with Hadamard's three-circles theorem give $|\log\zeta(\sigma+it)|\le(\log|t|)^{2-2\sigma+\delta}$ for large $|t|$ in that range, whence $|1/\zeta|=\exp(-\Re\log\zeta)\le\exp((\log|t|)^{1-\delta})\ll|t|^\delta$.\footnote{The exponent $2-2\sigma+\delta$ is below $1$ as soon as $\sigma>\frac12+\frac\delta2$, so $\exp\big((\log|t|)^{2-2\sigma+\delta}\big)=|t|^{o(1)}$. For $\sigma\ge 2$ the bound is trivial since $|1/\zeta(s)|\le\zeta(\sigma)\le\zeta(2)$.} On the compact set $\frac12+\delta\le\sigma\le2$, $|t|\le1$, the function $1/\zeta$ is continuous (its only singularities in $\sigma>1/2$ would be zeros of $\zeta$, and the pole of $\zeta$ at $1$ is a zero of $1/\zeta$), so it is bounded there.
+
+Let $x\ge2$ with $x-\frac12\in\Z$, so that $x$ is never an integer, let $c=1+1/\log x$ and $T\ge2$. The truncated Perron formula \cite[Corollary~5.3]{MV07}, applied to $\sum\mu(n)n^{-s}=1/\zeta(s)$ with $|\mu(n)|\le1$, gives
+\[
+M(x)=\frac{1}{2\pi i}\int_{c-iT}^{c+iT}\frac{x^s}{s\,\zeta(s)}\,ds+O\Big(\frac{x\log x}{T}+1\Big).
+\]
+The integrand is holomorphic in $\sigma>\frac12$, since under RH $\zeta$ has no zeros there and $1/s$ has its only pole at $0$. By Cauchy's theorem we move the segment to $\sigma_1=\frac12+\delta$. The two horizontal segments contribute, by \eqref{eq:invzeta},
+\[
+\ll\int_{\sigma_1}^{c}\frac{x^{\sigma}T^{\delta}}{T}\,d\sigma\ll\frac{x\,T^\delta}{T},
+\]
+and the new vertical segment contributes
+\[
+\ll x^{\sigma_1}\int_{-T}^{T}\frac{(1+|t|)^{\delta}}{|\sigma_1+it|}\,dt\ll x^{1/2+\delta}\int_0^T(1+t)^{\delta-1}\,dt\ll_\delta x^{1/2+\delta}T^{\delta}.
+\]
+Choosing $T=x$ gives $M(x)\ll_\delta x^{1/2+2\delta}+\log x\ll x^{1/2+2\delta}$. For an integer $N$, $M(N)=M(N+\frac12)$. Since $\delta$ is arbitrary, the theorem follows.
+\end{proof}
+
+\subsection{The converse}
+
+\begin{prop}\label{prop:converse}
+If $L(x)\ll_\varepsilon x^{1/2+\varepsilon}$ for every $\varepsilon>0$, then the Riemann hypothesis holds. The same holds with $M$ in place of $L$.
+\end{prop}
+
+\begin{proof}
+For $\Re s>1$, complete multiplicativity of $\lambda$ gives the Euler product
+\[
+\sum_{n\ge1}\frac{\lambda(n)}{n^s}=\prod_p\Big(1+\frac1{p^s}\Big)^{-1}=\prod_p\frac{1-p^{-s}}{1-p^{-2s}}=\frac{\zeta(2s)}{\zeta(s)}.
+\]
+By partial summation, $\sum_{n\le y}\lambda(n)n^{-s}=L(y)y^{-s}+s\int_1^yL(u)u^{-s-1}\,du$. If $L(u)\ll u^{1/2+\varepsilon}$, the integral converges absolutely and locally uniformly in $\Re s>\frac12+\varepsilon$, and $L(y)y^{-s}\to0$ there. Hence the Dirichlet series defines a holomorphic function $F$ on $\Re s>\frac12$, equal to $\zeta(2s)/\zeta(s)$ for $\Re s>1$. By the identity theorem, $F(s)\zeta(s)=\zeta(2s)$ on $\Re s>\frac12$, $s\ne1$. If $\zeta(\rho)=0$ with $\Re\rho>\frac12$, then $\zeta(2\rho)=F(\rho)\zeta(\rho)=0$. But $\Re(2\rho)>1$, where the Euler product shows $\zeta\ne0$. So $\zeta$ has no zeros in $\Re s>\frac12$, and by the functional equation its non-trivial zeros lie on $\Re s=\frac12$. For $M$ the same argument applies to $1/\zeta(s)=\sum\mu(n)n^{-s}$ directly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+(1)$\Rightarrow$(2) is Theorem~\ref{thm:littlewood}; (2)$\Rightarrow$(3) is Proposition~\ref{prop:transfer} with $\theta=\frac12+\varepsilon$; (3)$\Rightarrow$(1) and (2)$\Rightarrow$(1) are Proposition~\ref{prop:converse}. The last sentence of the theorem is Proposition~\ref{prop:transfer}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:onepoint}]
+$\sum_{n\le N}\lambda(n+h)=L(N+h)-L(h)$. For $h\le N$, Theorem~\ref{thm:A} gives $|L(N+h)|+|L(h)|\ll_\varepsilon(2N)^{1/2+\varepsilon}+N^{1/2+\varepsilon}\ll N^{1/2+\varepsilon}$. Divide by $N$.
+\end{proof}
+
+
+
+\section{The generalised Riemann hypothesis and arithmetic progressions}\label{sec:grh}
+
+For a Dirichlet character $\chi$ modulo $q$ put
+\[
+M_\chi(x)=\sum_{n\le x}\mu(n)\chi(n),\qquad L_\chi(x)=\sum_{n\le x}\lambda(n)\chi(n).
+\]
+
+\begin{lem}\label{lem:grhmobius}
+Assume GRH for $L(s,\chi)$. Then $M_\chi(x)\ll_\delta q^{\delta}x^{1/2+\delta}$ for every $\delta>0$, uniformly in $\chi$ modulo $q$ and $x\ge1$.
+\end{lem}
+
+\begin{proof}
+Let $\chi$ be induced by the primitive character $\chi^*$ modulo $q^*\mid q$. For $\Re s>1$,
+\[
+\frac{1}{L(s,\chi)}=\frac{1}{L(s,\chi^*)}\prod_{p\mid q}\big(1-\chi^*(p)p^{-s}\big)^{-1}.
+\]
+For $\sigma\ge\frac12+\delta$ the finite product is bounded by $\prod_{p\mid q}(1-p^{-1/2})^{-1}\le 4^{\omega(q)}\ll_\delta q^{\delta}$.\footnote{Indeed $(1-p^{-1/2})^{-1}\le(1-2^{-1/2})^{-1}<4$, and $\omega(q)\le(1+o(1))\log q/\log\log q$, so $4^{\omega(q)}=q^{o(1)}$.} Under GRH, the argument of \cite[\S14.2]{Tit86}, carried out for $L(s,\chi^*)$ with the conductor $q^*$ in place of $1$ (see \cite[Chapter~13]{MV07}), gives $1/L(\sigma+it,\chi^*)\ll_\delta (q^*(|t|+2))^{\delta}$ for $\sigma\ge\frac12+\delta$; for principal $\chi$ the pole of $\zeta$ at $s=1$ is a zero of $1/L$ and causes no difficulty. The proof of Theorem~\ref{thm:littlewood} now applies word for word, with the extra factor $q^\delta$ carried through each estimate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Twisting by a completely multiplicative function commutes with Dirichlet convolution: $(f\chi)*(g\chi)=(f*g)\chi$. Hence $\lambda\chi=(\sigma\chi)*(\mu\chi)$ by Lemma~\ref{lem:conv}, and as in \eqref{eq:LM}
+\[
+L_\chi(x)=\sum_{d\le\sqrt x}\chi(d)^2\,M_\chi(x/d^2).
+\]
+Lemma~\ref{lem:grhmobius} and the computation of Proposition~\ref{prop:transfer} give $|L_\chi(x)|\ll_\delta \zeta(1+2\delta)\,q^\delta x^{1/2+\delta}$. For $(a,q)=1$, orthogonality of characters gives
+\[
+\sum_{\substack{n\le x\\ n\equiv a\ (q)}}\lambda(n)=\frac{1}{\varphi(q)}\sum_{\chi\bmod q}\overline{\chi}(a)L_\chi(x),
+\]
+whose absolute value is at most $\max_\chi|L_\chi(x)|$. Take $\delta=\varepsilon$.
+\end{proof}
+
+
+
+\section{From correlations to sign patterns}\label{sec:patterns}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+For $n\ge1$ and $h\in H$ we have $\lambda(n+h)\in\{\pm1\}$, and for $x,e\in\{\pm1\}$,
+\[
+\frac{1+e\,x}{2}=\begin{cases}1,& x=e,\\0,&x\ne e.\end{cases}
+\]
+Therefore
+\begin{equation}\label{eq:indicator}
+\mathbf 1\big[n\text{ has pattern }(H,\epsilon)\big]=\prod_{h\in H}\frac{1+\epsilon_h\lambda(n+h)}{2}
+=2^{-k}\sum_{S\subseteq H}\Big(\prod_{h\in S}\epsilon_h\Big)\prod_{h\in S}\lambda(n+h),
+\end{equation}
+where we expanded $\prod_{h\in H}(1+y_h)=\sum_{S\subseteq H}\prod_{h\in S}y_h$. The mean $\E^w_N$ is linear, so
+\[
+\E^w_N\,\mathbf 1[\,\cdot\,]=2^{-k}\sum_{S\subseteq H}\Big(\prod_{h\in S}\epsilon_h\Big)\,\E^w_N\prod_{h\in S}\lambda(n+h).
+\]
+For $S=\varnothing$ the product is $1$, and $\E^w_N 1=1$ for $N\ge1$ because $\sum_{n\le N}w_n>0$. Every other term tends to $0$ by hypothesis. There are finitely many terms, so the right side tends to $2^{-k}$.
+\end{proof}
+
+Taking $w_n=1$ in Theorem~\ref{thm:C}, Conjecture~\ref{conj:chowla} would imply that every sign pattern of every length occurs with natural density $2^{-k}$. The converse also holds: by \eqref{eq:indicator} read backwards,\footnote{Each correlation $\prod_{h\in S}\lambda(n+h)$ equals $\sum_{\epsilon\in\{\pm1\}^S}\big(\prod_{h\in S}\epsilon_h\big)\mathbf 1[n\text{ has pattern }(S,\epsilon)]$, since exactly one $\epsilon$ matches $n$. If every pattern of $S$ has density $2^{-|S|}$, the right side has mean $2^{-|S|}\sum_\epsilon\prod_h\epsilon_h=2^{-|S|}\prod_{h\in S}(1+(-1))=0$ for $S\ne\varnothing$.} equidistribution of all sign patterns of length $k$ gives the Chowla estimates of every order $\le k$. So Conjecture~\ref{conj:chowla} is exactly the statement that $\lambda$ is a normal sequence of signs.
+
+\begin{proof}[Proof of Corollary~\ref{cor:three}]
+Let $|H|\le3$ and $w_n=1/n$. Every non-empty $S\subseteq H$ has $|S|\in\{1,2,3\}$. For $|S|\in\{1,3\}$ the logarithmic Chowla estimate is the theorem of Tao and Teräväinen for odd orders \cite{TT18,TT19}; for $|S|=2$ it is Tao's theorem \cite{Tao16}. Theorem~\ref{thm:C} gives the first claim. For the second, take $H=\{h\}$, $w_n=1$; Corollary~\ref{cor:onepoint} and \eqref{eq:indicator} give $\frac1N\#\{n\le N:\lambda(n+h)=e\}=\frac12+\frac e{2N}\sum_{n\le N}\lambda(n+h)=\frac12+O_\varepsilon(N^{-1/2+\varepsilon})$.
+\end{proof}
+
+\section{Chowla for almost all shifts}\label{sec:almostall}
+
+For a tuple $g=(g_1,\dots,g_j)$ of positive integers write
+\[
+C_X(g)=\sum_{n\le X}\lambda(n+g_1)\cdots\lambda(n+g_j).
+\]
+Matomäki, Radziwiłł and Tao \cite{MRT15} proved that for every fixed $j\ge1$,
+\begin{equation}\label{eq:mrt}
+\sum_{g\in\{1,\dots,H\}^j}|C_X(g)|=o(H^jX)
+\end{equation}
+whenever $H=H(X)\le X$ and $H(X)\to\infty$ as $X\to\infty$.\footnote{Their theorem also gives an explicit rate of decay in $H$ and $X$; only the qualitative form is needed here, and only this form is assumed in the formalisation.} We use it in the following equivalent form.
+
+\begin{lem}\label{lem:mrt}
+For every $j\ge1$ and $\eta>0$ there is $H_0$ such that for every $H\ge H_0$ there is $X_0$ with $\sum_{g\in\{1,\dots,H\}^j}|C_X(g)|\le\eta H^jX$ for all $X\ge X_0$.
+\end{lem}
+
+\begin{proof}
+Suppose not. Then there are $\eta>0$ and arbitrarily large $H$ for which the bound fails for arbitrarily large $X$. Choose $H_1<H_2<\cdots$ and $X_1<X_2<\cdots$ with $X_m\ge H_m$ such that the bound fails at $(H_m,X_m)$. Put $H(X)=H_m$ for $X_m\le X<X_{m+1}$ and $H(X)=1$ for $X<X_1$. Then $H(X)\le X$ and $H(X)\to\infty$, but at $X=X_m$ the sum exceeds $\eta H(X)^jX$, which contradicts \eqref{eq:mrt}.
+\end{proof}
+
+
+
+For $h\in\{1,\dots,H\}^k$ and $S\subseteq\{1,\dots,k\}$ put $C_X(S;h)=\sum_{n\le X}\prod_{i\in S}\lambda(n+h_i)$, so that $C_X(\varnothing;h)=\lfloor X\rfloor$.
+
+\begin{lem}[restriction]\label{lem:restrict}
+For $S\subseteq\{1,\dots,k\}$ with $|S|=j$,
+\[
+\sum_{h\in\{1,\dots,H\}^k}|C_X(S;h)|=H^{k-j}\sum_{g\in\{1,\dots,H\}^j}|C_X(g)|.
+\]
+\end{lem}
+
+\begin{proof}
+$C_X(S;h)$ depends only on the restriction $h|_S$. Writing $h=(h|_S,h|_{S^c})$, the sum over $h$ is a sum over $h|_S\in\{1,\dots,H\}^S$ and $h|_{S^c}\in\{1,\dots,H\}^{S^c}$; the inner sum has $H^{k-j}$ equal terms. Relabelling $S$ as $\{1,\dots,j\}$ by its increasing enumeration does not change the product.
+\end{proof}
+
+\begin{lem}[closeness from small sub-correlations]\label{lem:close}
+Let $X\ge1$ be an integer, $\delta\ge0$, and suppose $|C_X(S;h)|\le\delta X$ for every non-empty $S$. Then for every $\epsilon\in\{\pm1\}^k$,
+\[
+\Big|\#\{n\le X:\lambda(n+h_i)=\epsilon_i\ \forall i\}-2^{-k}X\Big|\le\delta X.
+\]
+\end{lem}
+
+\begin{proof}
+By \eqref{eq:indicator}, applied to the tuple $h$ (the identity holds verbatim when entries of $h$ repeat),\footnote{If $h_i=h_{i'}$ and $\epsilon_i\ne\epsilon_{i'}$, no $n$ has the pattern, and the product $\prod_i\frac{1+\epsilon_i\lambda(n+h_i)}2$ vanishes because one of the two factors is $0$. If $\epsilon_i=\epsilon_{i'}$ the two factors coincide and are $0$ or $1$ together.}
+\[
+\#\{n\le X:\lambda(n+h_i)=\epsilon_i\ \forall i\}=2^{-k}\sum_{S\subseteq\{1,\dots,k\}}\Big(\prod_{i\in S}\epsilon_i\Big)C_X(S;h).
+\]
+The term $S=\varnothing$ is $2^{-k}X$. Each of the other $2^k-1$ terms has absolute value at most $2^{-k}\delta X$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+Let $\eta=\delta^2/2^k$. Apply Lemma~\ref{lem:mrt} with this $\eta$ to each $j\in\{1,\dots,k\}$ and take the largest of the resulting $H_0$; for $H\ge H_0$ take the largest of the resulting $X_0$, and also $X_0\ge1$. Fix such $H$ and an integer $X\ge X_0$. For every non-empty $S$ with $|S|=j$, Lemma~\ref{lem:restrict} gives $\sum_h|C_X(S;h)|\le H^{k-j}\cdot\eta H^jX=\eta H^kX$, so by Markov's inequality
+\[
+\#\{h:|C_X(S;h)|>\delta X\}\le\frac{\eta H^kX}{\delta X}=\frac{\eta H^k}{\delta}.
+\]
+Call $h$ bad if $|C_X(S;h)|>\delta X$ for some non-empty $S$. There are fewer than $2^k$ non-empty $S$, so there are at most $2^k\eta H^k/\delta=\delta H^k$ bad tuples. For every other tuple, Lemma~\ref{lem:close} gives the bound of the theorem after division by $X$. For real $X$ replace $X$ by $\lfloor X\rfloor$; the frequency changes by $O(1/X)$, which is absorbed by running the argument with $\delta/2$.
+\end{proof}
+
+
+
+\section{Both signs at every fixed shift}\label{sec:fixed}
+
+For a single fixed shift the mean of $\lambda(n)\lambda(n+h)$ is not addressed here; complete multiplicativity alone already forces both signs to occur in explicit windows.
+
+\begin{thm}\label{thm:E}
+Let $h,m\ge1$. There is $n\in[243hm,256hm)$ with $\lambda(n)\lambda(n+h)=-1$, and there is $n\in[486hm,512hm)$ with $\lambda(n)\lambda(n+h)=+1$.
+\end{thm}
+
+\begin{proof}
+Since $\Omega(243)=\Omega(3^5)=5$, $\Omega(256)=\Omega(2^8)=8$, $\Omega(486)=\Omega(2\cdot3^5)=6$ and $\Omega(512)=\Omega(2^9)=9$, complete multiplicativity gives
+\[
+\lambda(243hm)=-\lambda(hm),\quad\lambda(256hm)=\lambda(hm),\quad\lambda(486hm)=\lambda(hm),\quad\lambda(512hm)=-\lambda(hm).
+\]
+For the first claim, walk from $243hm$ to $256hm$ in $13m$ steps of length $h$. The values of $\lambda$ at the two ends differ, so some step $n\to n+h$ with $243hm\le n<256hm$ has $\lambda(n)\ne\lambda(n+h)$, that is $\lambda(n)\lambda(n+h)=-1$. For the second claim, suppose $\lambda(n)\lambda(n+h)=-1$ at every step of the walk from $486hm$ to $512hm$. The walk has $26m$ steps, an even number, and $\lambda$ changes sign at each, so $\lambda(512hm)=\lambda(486hm)$. The displayed identities give $-\lambda(hm)=\lambda(hm)$, which is impossible because $\lambda(hm)=\pm1$.
+\end{proof}
+
+\begin{cor}\label{cor:fixed}
+For every fixed $h\ge1$ both values of $\lambda(n)\lambda(n+h)$ occur infinitely often. For every $k\ge0$ at least $k$ integers $n\le256h\,2^k$ have $\lambda(n)\lambda(n+h)=-1$, and at least $k$ integers $n\le512h\,2^k$ have $\lambda(n)\lambda(n+h)=+1$.
+\end{cor}
+
+\begin{proof}
+Apply Theorem~\ref{thm:E} with $m=2^i$ for $0\le i<k$. The windows $[243h2^i,256h2^i)$ are pairwise disjoint because $256h\,2^i\le243h\,2^{i+1}$, and likewise for $[486h2^i,512h2^i)$.\footnote{In general, points chosen in windows $[c\,2^i,d\,2^i)$ with $d\le 2c$ are distinct.}
+\end{proof}
+
+This gives only about $\log_2 x$ sign changes below $x$, far fewer in quantity than what short-interval multiplicative theory gives \cite{MR16,MRT16}. Its interest is that it holds for every fixed shift, and uses nothing beyond complete multiplicativity. The count $\log_2x$ is also the natural limit of the method: the sequence $g(n)=(-1)^{\lfloor\log_2n\rfloor}$ satisfies $g(2n)=-g(n)$ and changes sign only $O(\log x)$ times, so dilation identities by themselves cannot give more.
+
+\section{Two points with natural averages}\label{sec:two}
+
+\begin{thm}[{\cite[Theorem~1.1]{OAI26}}]\label{thm:oai}
+There is an absolute constant $c>0$ such that for all integers $a_1,a_2\ge1$ and $b_1,b_2\ge0$ with $a_1b_2-a_2b_1\ne0$,
+\[
+\Big|\sum_{1\le n\le X}\lambda(a_1n+b_1)\lambda(a_2n+b_2)\Big|\le C_{a_1,a_2,b_1,b_2}\,\frac{X}{(\log X)^{c}}\qquad(X\ge3).
+\]
+\end{thm}
+
+The constant $C_{a_1,a_2,b_1,b_2}$ is not claimed to be uniform in the forms.\footnote{Theorem~\ref{thm:oai} is a 2026 preprint. Its proof passes from logarithmic to natural averages by sorting the dilating divisors into short multiplicative intervals, so that every dilated average lands at the terminal scale $X$, and by bounding the remaining centred term as a quadratic form whose norm is controlled by trace moments. No entropy decrement is used, which is why no exceptional scales appear. We use the theorem only through its statement.} We use only fixed forms.
+
+\begin{proof}[Proof of Corollary~\ref{cor:twopoint}]
+Apply Theorem~\ref{thm:C} with $w_n=1$ and $H=\{0,h\}$. The non-empty subsets are $\{0\}$, $\{h\}$ and $\{0,h\}$. For the first two the mean tends to $0$ by the prime number theorem in the form $L(x)=o(x)$, since $\frac1N\sum_{n\le N}\lambda(n+h)=\frac1N\big(L(N+h)-L(h)\big)$. For $\{0,h\}$ it tends to $0$ by Theorem~\ref{thm:oai} with $a_1=a_2=1$, $b_1=0$, $b_2=h$. So every pattern has natural density $2^{-2}$.
+\end{proof}
+
+With the rate of Theorem~\ref{thm:oai} and, under RH, the rate of Corollary~\ref{cor:onepoint}, the proof gives the density $\frac14$ with error $O_h((\log N)^{-c})$; the rate is limited by the two-point term, not by the one-point term.
+
+\section{One free shift: a Bessel inequality}\label{sec:bessel}
+
+Fix $X\ge1$ and give the space of real functions on $\{1,\dots,\lfloor X\rfloor\}$ the inner product
+\[
+\langle a,b\rangle_X=\frac1X\sum_{n\le X}a(n)b(n),\qquad \|a\|_X=\langle a,a\rangle_X^{1/2}.
+\]
+
+\begin{lem}[Bessel inequality for an almost orthonormal family]\label{lem:bessel}
+Let $v_1,\dots,v_m$ and $G$ be vectors in a real inner product space, and let $\Gamma=(\langle v_i,v_j\rangle)_{i,j}$ be their Gram matrix with largest eigenvalue $\gamma$. Then
+\[
+\sum_{i=1}^m\langle v_i,G\rangle^2\le\gamma\,\|G\|^2 .
+\]
+\end{lem}
+
+\begin{proof}
+Put $c_i=\langle v_i,G\rangle$ and $c=(c_1,\dots,c_m)$. By the Cauchy--Schwarz inequality,
+\[
+|c|^2=\Big\langle\sum_ic_iv_i,\,G\Big\rangle\le\Big\|\sum_ic_iv_i\Big\|\,\|G\|=(c^{\mathsf T}\Gamma c)^{1/2}\|G\|\le\gamma^{1/2}|c|\,\|G\|.
+\]
+If $c=0$ there is nothing to prove; otherwise divide by $|c|$ and square.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:F}]
+Let $S$ be a finite set of non-negative integers and $H=\max S$. Put $v_h(n)=\lambda(n+h)$ and $G(n)=\lambda(n+h_1)\cdots\lambda(n+h_{k-1})$, so that $f_X(h)=\langle v_h,G\rangle_X$. Since $G(n)^2=1$ for $n\ge1$, $\|G\|_X^2=\lfloor X\rfloor/X\le1$.
+
+For $h\ne h'$ in $S$, say $h<h'$, the substitution $m=n+h$ gives
+\[
+\langle v_h,v_{h'}\rangle_X=\frac1X\sum_{n\le X}\lambda(n+h)\lambda(n+h')=\frac1X\sum_{m\le X}\lambda(m)\lambda(m+(h'-h))+O\Big(\frac HX\Big),
+\]
+which tends to $0$ as $X\to\infty$ by Theorem~\ref{thm:oai}. The diagonal entries are $\lfloor X\rfloor/X\to1$. So the Gram matrix $\Gamma_S(X)$ of $(v_h)_{h\in S}$ tends entrywise to the identity, and since $S$ is fixed its largest eigenvalue $\gamma_S(X)$ satisfies $\gamma_S(X)\le\max_h\sum_{h'}|\Gamma_{hh'}|\to1$ (Gershgorin). Lemma~\ref{lem:bessel} gives $\sum_{h\in S}f_X(h)^2\le\gamma_S(X)$, which proves the first claim.
+
+For the second, let $B=B(X)=\{0\le h\le H:|f_X(h)|\ge\varepsilon\}$. The Gram matrix of $(v_h)_{h\in B}$ is a principal submatrix of $\Gamma_{[0,H]}(X)$, so its largest eigenvalue is at most $\gamma_{[0,H]}(X)$. Choose $X_0$ with $\gamma_{[0,H]}(X)\le1+\varepsilon^2$ for $X\ge X_0$. Then
+\[
+\varepsilon^2|B|\le\sum_{h\in B}f_X(h)^2\le1+\varepsilon^2,
+\]
+so $|B|\le\varepsilon^{-2}+1$. For logarithmic averages use $\langle a,b\rangle=\frac1{\log X}\sum_{n\le X}a(n)b(n)/n$. The shift changes the sum by $\sum_{n}|h|/n^2=O(|h|)$, which is $o(\log X)$, and the off-diagonal entries tend to $0$ by Tao's theorem \cite{Tao16}; the rest is unchanged.
+\end{proof}
+
+
+\section{Three-term progressions of shifts}\label{sec:higher}
+
+We first record an average over three-term progressions in short ranges of the difference.
+
+\begin{prop}\label{prop:ap}
+Let $H=H(X)\le X^{1/2}$ with $H\ge\exp\big((\log X)^{5/8+\eta}\big)$ for some fixed $\eta>0$. Then
+\[
+\frac1{XH}\sum_{1\le h\le H}\ \sum_{X<n\le2X}\lambda(n)\lambda(n+h)\lambda(n+2h)\longrightarrow0\qquad(X\to\infty).
+\]
+Under the generalised Riemann hypothesis the same holds for $H=(\log X)^{\psi(X)}$ with any $\psi(X)\to\infty$.
+\end{prop}
+
+\begin{proof}
+The input is local Fourier uniformity: for $H$ in the stated range,
+\begin{equation}\label{eq:fu}
+\int_X^{2X}\sup_{\alpha\in\R}\Big|\sum_{x<n\le x+3H}\lambda(n)e(\alpha n)\Big|\,dx=o(HX).
+\end{equation}
+Unconditionally this is the theorem of Matomäki, Radziwiłł and Tao \cite{MRT20}. Under GRH it is Walsh's theorem \cite[Theorem~1.1]{Wal23}, applied with $g=\lambda$: its conclusion would force $\lambda$ to be at bounded pretentious distance from some $\chi(n)n^{it}$ with $|t|\le CX^2/H^2$ and conductor at most $C$, and this is false because $\sum_{p\le X}(1+\Re\chi(p)p^{-it})/p\ge c\log\log X$ in that range by the Vinogradov--Korobov bound for $1/L(1+it,\chi)$.\footnote{By the Euler product, $\sum_{p\le X}\Re\,\chi(p)p^{-1-it}=\log|L(1+1/\log X+it,\chi)|+O(1)$, and $|L(1+\sigma+it,\chi)|^{-1}\ll(\log(|t|+3))^{2/3}(\log\log(|t|+3))^{1/3}$. For $|t|\le CX^2$ the right side is at most $(\tfrac23+o(1))\log\log X$ after taking logarithms, so the distance squared is at least $(\tfrac13-o(1))\log\log X$.}
+
+Fix $x$ and let $f=\lambda\cdot\mathbf 1_{(x,x+3H]}$ with Fourier transform $F(\theta)=\sum_nf(n)e(n\theta)$. Orthogonality gives
+\[
+\sum_{a+c=2b}f(a)f(b)f(c)=\int_0^1F(\theta)^2F(-2\theta)\,d\theta,
+\]
+whose absolute value is at most $\sup_\theta|F(\theta)|\int_0^1|F|^2=3H\sup_\theta|F(\theta)|$ up to $O(1)$. The left side is $\sum_{h\in\Z}\sum_n f(n)f(n+h)f(n+2h)$. Integrate over $x\in[X,2X]$: a pair $(n,h)$ with $X+3H<n<2X-3H$ is counted with weight $(3H-2|h|)_+$, and the boundary pairs contribute $O(H^3)=O(H^2X^{1/2})$. By \eqref{eq:fu},
+\[
+\sum_{h\in\Z}(3H-2|h|)_+\,c_h=o(H^2X),\qquad c_h=\sum_{X<n\le2X}\lambda(n)\lambda(n+h)\lambda(n+2h).
+\]
+The term $h=0$ is $3H\sum_{X<n\le2X}\lambda(n)=o(HX)$ by the prime number theorem, and $c_{-h}=c_h+O(h)$ by the substitution $n\mapsto n-2h$. Hence $T(H):=\sum_{h\ge1}(3H-2h)_+c_h=o(H^2X)$ for every $H$ in the range. For fixed $\delta\in(0,1)$, the difference $T(H+\delta H)-T(H)$ equals $3\delta H\sum_{1\le h<3H/2}c_h$ plus $O(\delta^2H^2X)$, because each $h<3H/2$ gains weight exactly $3\delta H$ and the at most $2\delta H$ new terms have weight at most $3\delta H$ and $|c_h|\le X$. Since $H+\delta H$ is also in the range, $\sum_{h<3H/2}c_h\ll(o(1)/\delta+\delta)HX$. Letting $X\to\infty$ and then $\delta\to0$ gives the claim with $3H/2$ in place of $H$, which is equivalent.
+\end{proof}
+
+\section{A bound of one half along progressions}\label{sec:half}
+
+For $k\ge2$, $d\ge1$ and $X\ge1$ put
+\[
+P_{k,d}(X)=\frac1X\sum_{n\le X}\lambda(n)\lambda(n+d)\cdots\lambda(n+(k-1)d).
+\]
+For $k=2$ this tends to $0$ by Theorem~\ref{thm:oai}. For $k\ge3$ we prove that its limit points lie in $[-\tfrac12,\tfrac12]$.
+
+\begin{thm}\label{thm:G}
+For every $k\ge2$ and $d\ge1$,
+\[
+-\tfrac12\le\liminf_{X\to\infty}P_{k,d}(X)\le\limsup_{X\to\infty}P_{k,d}(X)\le\tfrac12 .
+\]
+The same holds with logarithmic averages.
+\end{thm}
+
+\begin{proof}
+Put $A(n)=\prod_{j=0}^{k-1}\lambda(n+jd)$ and $B(n)=A(n+d)$. Every factor $\lambda(n+jd)$ with $1\le j\le k-1$ occurs in both, and $\lambda(m)^2=1$, so $A(n)B(n)=\lambda(n)\lambda(n+kd)$. For $\sigma\in\{\pm1\}$ the numbers $1-\sigma A(n)$ and $1-\sigma B(n)$ lie in $\{0,2\}$, so
+\begin{align*}
+0&\le\frac1X\sum_{n\le X}(1-\sigma A(n))(1-\sigma B(n))\\
+&=1-\sigma P_{k,d}(X)-\sigma\frac1X\sum_{n\le X}B(n)+\frac1X\sum_{n\le X}\lambda(n)\lambda(n+kd)+O\Big(\frac1X\Big).
+\end{align*}
+The average of $B$ differs from $P_{k,d}(X)$ by $O(d/X)$, and the last average tends to $0$ by Theorem~\ref{thm:oai}. Hence $2\sigma P_{k,d}(X)\le1+o(1)$ for both signs. For logarithmic averages the same computation uses \cite{Tao16} in place of Theorem~\ref{thm:oai}, and the shift costs $O(d/\log X)$.
+\end{proof}
+
+With logarithmic averages and $k=4$, $d=1$ this is \cite[Proposition~7.1]{TT19}; for odd $k$ the logarithmic limit is $0$ by \cite{TT18}. With natural averages and $k\ge3$, Theorem~\ref{thm:G} rests on Theorem~\ref{thm:oai} and is new. By Theorem~\ref{thm:C}, for $k=3$ it says that every sign pattern $(\lambda(n),\lambda(n+d),\lambda(n+2d))$ has upper natural density at most $\tfrac3{16}$ and lower natural density at least $\tfrac1{16}$.\footnote{By \eqref{eq:indicator}, the density of a pattern $\epsilon$ is $\frac18\big(1+\epsilon_0\epsilon_1\epsilon_2P_{3,d}\big)$ up to $o(1)$, since all one- and two-point terms tend to $0$ by the prime number theorem and Theorem~\ref{thm:oai}. With $|P_{3,d}|\le\frac12+o(1)$ this lies in $[\frac1{16},\frac3{16}]$.}
+
+\section{Two models}\label{sec:models}
+
+The next two constructions are stationary sequences of signs with the same one- and two-point behaviour as $\lambda$ and a non-zero correlation of higher order.
+
+\begin{prop}[three points]\label{prop:model3}
+Let $(\eta_m)$ and $(\eta'_m)$ be independent uniformly random signs, and set $x_{3m}=\eta_m$, $x_{3m+1}=\eta'_m$, $x_{3m+2}=\eta_m\eta'_m$. Almost surely, for every fixed $q\ge1$, residue $r$ and shift $h\ge1$,
+\[
+\frac1X\sum_{\substack{n\le X\\ n\equiv r\ (q)}}x_n\to0,\qquad\frac1X\sum_{\substack{n\le X\\ n\equiv r\ (q)}}x_nx_{n+h}\to0,
+\qquad\text{but}\qquad\frac1X\sum_{n\le X}x_nx_{n+1}x_{n+2}\to\frac13 .
+\]
+\end{prop}
+
+\begin{proof}
+Each $x_n$ is a non-trivial product of the independent signs of its block $\{3m,3m+1,3m+2\}$. For $h\ge1$, $x_nx_{n+h}$ is a product of two distinct elements of the group $\{\eta_m,\eta'_m,\eta_m\eta'_m\}$ if both indices lie in one block, and of non-trivial products from two different blocks otherwise; in both cases it is a non-constant character of the signs, so it has mean $0$. Split the sum over $n\equiv r\ (q)$ into $3(h+1)$ subsums along which the indices $n$ are at distance more than $h+3$ apart, so that the terms in each subsum are independent; the strong law of large numbers gives the first two limits. For $n=3m$, $x_nx_{n+1}x_{n+2}=\eta_m\eta'_m\eta_m\eta'_m=1$, while for $n\not\equiv0\ (3)$ the product is a non-constant character, with mean $0$; the strong law again gives the limit $\frac13$.
+\end{proof}
+
+The same construction with blocks of length $h_2+1$ and $x_{h_2}=x_0x_{h_1}$ works for any shifts $0<h_1<h_2$. So the equidistribution of $\lambda$ and of $\lambda(n)\lambda(n+h)$ in every progression, which is what Theorem~\ref{thm:oai} provides, does not imply the three-point case.
+
+\begin{prop}[four points]\label{prop:model4}
+Let $(y_m)$ be independent uniformly random signs, $\alpha$ an independent random sign, and $\beta\in\{0,1\}$ an independent uniform bit. Set $x_{2m}=y_m$, $x_{2m+1}=\alpha y_m$, and $z_n=x_{n+\beta}$. Then $(z_n)$ is stationary, every correlation $\E\,z_{n+h_1}\cdots z_{n+h_j}$ with $j$ odd vanishes, every $\E\,z_nz_{n+h}$ with $h\ge1$ vanishes, and $\E\,z_nz_{n+1}z_{n+2}z_{n+3}=\tfrac12$.
+\end{prop}
+
+\begin{proof}
+Shifting $n$ by one exchanges $\beta=0$ and $\beta=1$ up to a shift of $m$, so the law is stationary. Each $z_n$ is $\alpha^{e}y_m$ for some $m$ and $e\in\{0,1\}$. A product of $j$ such factors has total degree $j$ in the variables $y_m$; if $j$ is odd, some $y_m$ occurs to an odd power, and the product has mean $0$. So odd correlations vanish. For $h\ge1$, $z_nz_{n+h}$ is either $\alpha$ (when $\{n+\beta,n+h+\beta\}=\{2m,2m+1\}$) or $\pm y_my_{m'}$ with $m\ne m'$; both have mean $0$. For the four-point product, if $n+\beta$ is even it equals $y_m\,\alpha y_m\,y_{m+1}\,\alpha y_{m+1}=1$, and if $n+\beta$ is odd it equals $\alpha y_m\,y_{m+1}\,\alpha y_{m+1}\,y_{m+2}=y_my_{m+2}$, of mean $0$. Each case has probability $\frac12$.
+\end{proof}
+
+Proposition~\ref{prop:model4} shows that Theorem~\ref{thm:G} is sharp for the method: positivity, translation invariance and the vanishing of all two-point and odd correlations are consistent with a four-point correlation equal to $\frac12$.
+
+\section{Bhattacharjee's $T(2,3,4)$--Quadrant forms}\label{sec:tq}
+
+We now organise the two-, three- and four-point correlations by Bhattacharjee's $T(2,3,4)$--Quadrant picture\footnote{The picture comes from the first author's work on Hodge classes, where four quadrants $T^1,\dots,T^4$ of a coordinate square are joined by three symmetries (vertical, horizontal and diagonal), and squaring a symmetry gives a symmetric block. Here the quadrants are the points of a shift tuple and the symmetries are the ways of pairing them.} and determine exactly what it forces.
+
+\begin{defn}\label{def:tq}
+Let $k\in\{2,3,4\}$ and $\mathbf h=(h_1,\dots,h_k)$ distinct. \emph{Bhattacharjee's $T(k)$--Quadrant form} of $\mathbf h$ is the family of factorisations
+\[
+\prod_{i=1}^k\lambda(n+h_i)=w_{S}(n)\,w_{S^c}(n),\qquad w_S(n)=\prod_{i\in S}\lambda(n+h_i),
+\]
+over all splittings $\{1,\dots,k\}=S\sqcup S^c$ into two blocks, together with the \emph{prime circle}: the family of dilated tuples $p\mathbf h$, $p$ prime. For $k=4$ the three splittings into two pairs are the three axes $\{12|34\}$, $\{13|24\}$, $\{14|23\}$, and the products of two axes are two-point products, for instance $w_{12}w_{34}\cdot w_{13}w_{24}=\lambda(n+h_1)^2\lambda(n+h_4)^2\cdot w_{23}w_{23}=1$.
+\end{defn}
+
+For $k=2$ the form has one axis, and the correlation is $\langle w_{\{1\}},w_{\{2\}}\rangle$, which tends to $0$ by Theorem~\ref{thm:oai} with natural averages and by \cite{Tao16} with logarithmic averages. For $k=3$ with logarithmic averages the prime circle carries the sign $(-1)^3=-1$, which is the mechanism of \cite{TT18}: the correlation equals minus its average over the circle, and this forces it to vanish. For $k=4$ the sign is $+1$, and for $k=3$ with natural averages the circle moves the scale from $X$ to $X/p$. The next theorems construct stationary processes that realise these two cases exactly.
+
+\begin{thm}[four points]\label{thm:tq4}
+Let $s(x)=\operatorname{sgn}\cos2\pi x$ on $\R/\Z$. Let $(\alpha,\beta,\gamma)$ be uniform on $(\R/\Z)^3$ and $\varepsilon$ an independent uniform sign, and put $X_n=\varepsilon\,s(\alpha n^2+\beta n+\gamma)$. Write $c(H)=\E\prod_{h\in H}X_h$ for finite $H\subset\Z$. Then
+\begin{enumerate}
+\item $(X_n)$ is stationary;
+\item $c(H)=0$ whenever $|H|$ is odd, and $c(\{0,h\})=0$ for every $h\ne0$;
+\item $c(rH)=c(H)$ for every integer $r\ge1$; in particular $c(H)=(-1)^{|H|}\sum_pw_p\,c(pH)$ for every probability vector $(w_p)$ on the primes;
+\item $c(\{0,1,2,3\})=\frac1{27}$.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+For distinct integers $h_1,\dots,h_m$ with $m\le3$, the map $(\alpha,\beta,\gamma)\mapsto(\alpha h_j^2+\beta h_j+\gamma)_{j\le m}$ is $\theta\mapsto V\theta$ with $V$ the integer matrix of rows $(h_j^2,h_j,1)$, which has rank $m$ (Vandermonde). For $\xi\in\Z^m$, $\int e(\xi\cdot V\theta)\,d\theta$ equals $1$ if $V^{\mathsf T}\xi=0$ and $0$ otherwise; as $V^{\mathsf T}$ is injective this happens only for $\xi=0$. So the values $Q(h_1),\dots,Q(h_m)$, $Q(x)=\alpha x^2+\beta x+\gamma$, are independent and uniform.
+
+(1) The shift $n\mapsto n+1$ replaces $(\alpha,\beta,\gamma)$ by $(\alpha,\beta+2\alpha,\gamma+\alpha+\beta)$, a unimodular automorphism of the torus, which preserves Haar measure. (2) If $|H|$ is odd, $\E\varepsilon^{|H|}=0$. For $H=\{0,h\}$ the two values are independent and uniform, so $c=(\int s)^2=0$. (3) $Q(rx)=(r^2\alpha)x^2+(r\beta)x+\gamma$, and $(\alpha,\beta,\gamma)\mapsto(r^2\alpha,r\beta,\gamma)$ is a surjective endomorphism of the torus, so it preserves Haar measure by the same character computation; hence $(Q(rh))_{h\in H}$ and $(Q(h))_{h\in H}$ have the same law. The second statement follows: for $|H|$ even it is a weighted average of equal numbers, and for $|H|$ odd both sides vanish. (4) Put $x_j=Q(j)$. Then $(x_0,x_1,x_2)$ is uniform on $(\R/\Z)^3$ and $x_3=x_0-3x_1+3x_2$, since third differences of a quadratic vanish. With $\hat s(k)=\int s(x)e(-kx)\,dx$ and $y=3(x_2-x_1)$, Parseval gives $\int s(x_0)s(x_0+y)\,dx_0=\sum_k|\hat s(k)|^2e(ky)$, and integrating against $s(x_1)s(x_2)$ gives
+\[
+c(\{0,1,2,3\})=\sum_{k\in\Z}|\hat s(k)|^2|\hat s(3k)|^2,
+\]
+the sum converging absolutely. For the square wave, $|\hat s(k)|=2/(\pi|k|)$ for odd $k$ and $\hat s(k)=0$ for even $k$, so the sum is $2\sum_{k\ge1\text{ odd}}\frac{16}{9\pi^4k^4}=\frac{32}{9\pi^4}\cdot\frac{\pi^4}{96}=\frac1{27}$.
+\end{proof}
+
+The prime circle holds for this process not only at the level of correlations but as an exact identity of joint laws, in the same form in which $\lambda$ satisfies it.
+
+\begin{thm}[exact dilation structure]\label{thm:tq4dil}
+Let $\widehat\Z$ be the profinite completion of $\Z$ and $\Omega=(\R/\Z)^3\times\{\pm1\}\times\widehat\Z$, with the product $\mu$ of Haar measure, the uniform measure and Haar measure, and write $\omega=(\alpha,\beta,\gamma,\varepsilon,z)$ and $X_n(\omega)=\varepsilon\,s(\alpha n^2+\beta n+\gamma)$.
+\begin{enumerate}
+\item The map $T\omega=(\alpha,\beta+2\alpha,\gamma+\alpha+\beta,\varepsilon,z+1)$ preserves $\mu$, and $X_n\circ T=X_{n+1}$.
+\item For every prime $p$ the map $D_p\omega=(p^2\alpha,p\beta,\gamma,-\varepsilon,z/p)$, defined on $\{z\in p\widehat\Z\}$, satisfies $X_{ph}=-X_h\circ D_p$ for every $h$ and carries $\mu(\,\cdot\mid z\in p\widehat\Z)$ to $\mu$.
+\end{enumerate}
+Consequently, for every bounded measurable $F$ of the process and the profinite coordinate,
+\[
+\E\big[\mathbf 1_{p\mid z}\,F\big((X_{ph})_h,z/p\big)\big]=\frac1p\,\E\big[F\big((-X_h)_h,z\big)\big],
+\]
+which is the identity that $\lambda(pn)=-\lambda(n)$ and the substitution $n=pm$ in logarithmic averages give for $\lambda$.\footnote{For bounded $G$, $\frac1{\log x}\sum_{n\le x,\,p\mid n}\frac{G(n/p)}n=\frac1p\cdot\frac1{\log x}\sum_{m\le x/p}\frac{G(m)}m=\frac1p\cdot\frac1{\log x}\sum_{m\le x}\frac{G(m)}m+O\big(\frac{\log p}{\log x}\big)$, and $\lambda(p(m+h))=-\lambda(m+h)$.}
+\end{thm}
+
+\begin{proof}
+(1) $\alpha(n+1)^2+\beta(n+1)+\gamma=\alpha n^2+(\beta+2\alpha)n+(\gamma+\alpha+\beta)$, and the map on $(\R/\Z)^3$ is an affine automorphism with unipotent linear part, so it preserves Haar measure; $z\mapsto z+1$ preserves Haar measure on $\widehat\Z$. (2) $X_{ph}=\varepsilon s(p^2\alpha h^2+p\beta h+\gamma)=-\big((-\varepsilon)s(p^2\alpha h^2+p\beta h+\gamma)\big)$. The map $(\alpha,\beta)\mapsto(p^2\alpha,p\beta)$ is a surjective endomorphism of $(\R/\Z)^2$ and so preserves Haar measure, $\varepsilon\mapsto-\varepsilon$ preserves the uniform measure, and $z\mapsto z/p$ is a topological isomorphism $p\widehat\Z\to\widehat\Z$ carrying normalised Haar measure to Haar measure. The coordinates are independent, so the product measure is carried as stated. The displayed identity follows since $\mu(z\in p\widehat\Z)=1/p$.
+\end{proof}
+
+\begin{prop}[the value $\frac1{27}$ as a product]\label{rem:27}
+$c(\{0,1,2,3\})=\frac13\cdot\frac13\cdot\frac13$, where one factor is $\int_{\R/\Z}(s*s)^2$ for the triangle wave $s*s(x)=1-4\|x\|$, and the other two come from the coefficient $3$ in the third difference $x_3=x_0-3x_1+3x_2$.
+\end{prop}
+
+\begin{proof}
+By Parseval, $\sum_k|\hat s(k)|^4=\int(s*s)^2=2\int_0^{1/2}(1-4x)^2\,dx=\frac13$. For odd $k$, $|\hat s(3k)|=\frac2{3\pi|k|}=\frac13|\hat s(k)|$, so the formula in the proof of Theorem~\ref{thm:tq4} gives $c(\{0,1,2,3\})=\frac19\sum_k|\hat s(k)|^4=\frac1{27}$.
+\end{proof}
+
+\begin{thm}[three points, natural averages]\label{thm:tq3}
+There is a stationary process $(x_n)$ of signs with $\E x_n=0$, $\E x_nx_{n+h}=0$ for every $h\ge1$, and $\E x_0x_1x_2=\frac12$.
+\end{thm}
+
+\begin{proof}
+Let $\varphi$ be uniform in $\Z/4\Z$ and $(c_i)_{i\in\Z}$ independent uniform bits, let $M=\{4i+\varphi+c_i:i\in\Z\}$ and put $s_m=-1$ for $m\in M$ and $s_m=1$ otherwise. The process $(s_m)$ is stationary and $\E s_m=1-2\cdot\frac14=\frac12$. Given $s$, the sequences $x$ with $x_nx_{n+1}x_{n+2}=s_n$ for all $n$ are determined by $(x_0,x_1)$, so there are four of them, and the group $G=\{g\in\{\pm1\}^{\Z}:g\text{ has period }3,\ g_0g_1g_2=1\}\cong(\Z/2)^2$ acts simply transitively on them. Choose $x$ uniformly among the four. The shift carries the solutions for $s$ bijectively onto the solutions for the shifted $s$, so $(x_n)$ is stationary, and $\E x_0x_1x_2=\E s_0=\frac12$.
+
+Writing $x=g\cdot x^{(0)}$ with $g$ uniform in $G$: each coordinate of $g$ is $\pm1$ with probability $\frac12$, so $\E x_n=0$; and for $3\nmid h$ the coordinates $g_n,g_{n+h}$ lie in different classes modulo $3$ and $\E g_ng_{n+h}=0$, so $\E x_nx_{n+h}=0$. For $h=3k$, multiplying the relations at $n+3j$ and $n+3j+1$ gives $x_{n+3j}x_{n+3j+3}=s_{n+3j}s_{n+3j+1}$, so $x_nx_{n+3k}=(-1)^{|M\cap A|}$ with $A=\{m\in[n,n+3k):m-n\not\equiv2\ (3)\}$. Conditionally on $\varphi$, the blocks $\{4i+\varphi,4i+\varphi+1\}$ contribute independent factors $\frac12\big((-1)^{\mathbf 1[4i+\varphi\in A]}+(-1)^{\mathbf 1[4i+\varphi+1\in A]}\big)$. Averaging the product over the four values of $\varphi$ gives $0$ for every $k\ge1$; this is a finite computation for each $k$, carried out exactly for $k\le29$, and for $k\ge4$ it also follows because $[n,n+3k)$ then contains two consecutive blocks, whose residues $a,a+1,a+1,a+2$ modulo $3$ cover every class, so one block is split by $A$ and its factor vanishes.
+\end{proof}
+
+\begin{cor}\label{cor:sharp}
+The constant $\frac12$ in Theorem~\ref{thm:G} cannot be improved by any argument that uses only the vanishing of one- and two-point correlations and translation invariance. The $T(2,3,4)$--Quadrant form for $k=4$, together with the prime circle, the vanishing of every odd and every two-point correlation, and translation invariance, is consistent with a four-point correlation equal to $\frac1{27}$.
+\end{cor}
+
+\begin{proof}
+For the first claim apply Theorem~\ref{thm:tq3}; the proof of Theorem~\ref{thm:G} uses only the listed facts and gives $\frac12$, which the process attains. For the second, Theorem~\ref{thm:tq4} gives all listed relations, including the dilation identity with the sign $(-1)^{|H|}$ at every prime, and the value $\frac1{27}$.
+\end{proof}
+
+For four points the bound $\frac12$ of Theorem~\ref{thm:G} is also sharp for the lower-order inputs alone.
+
+\begin{thm}[four points, the value $\frac12$]\label{thm:tq4half}
+There is a stationary process $(Y_n)_{n\in\Z}$ of signs with $\E\,Y_{h_1}\cdots Y_{h_k}=0$ for every odd $k$ and for $k=2$, for all distinct shifts, and $\E\,Y_0Y_1Y_2Y_3=\frac12$; replacing one ingredient by its negative gives $-\frac12$.
+\end{thm}
+
+\begin{proof}
+Let $\theta$ be uniform in $\Z/4\Z$ and $(\pi_j)_{j\in\Z}$ independent and uniform in $\{1,3\}$, put $D=\{4j+\theta+\pi_j:j\in\Z\}$, and let $Z_n=-1$ for $n\in D$ and $Z_n=1$ otherwise. Then $Z$ is stationary, $\E Z_0=\frac12$, and no two points of $D$ are adjacent. Let $(Y_0,Y_1,Y_2)$ be uniform in $\{\pm1\}^3$ and independent of $Z$, and define $Y_{n+3}=Z_nY_nY_{n+1}Y_{n+2}$ forwards and $Y_n=Z_nY_{n+1}Y_{n+2}Y_{n+3}$ backwards. For each $z$ the map $(y_0,y_1,y_2)\mapsto(y_1,y_2,zy_0y_1y_2)$ is a bijection of $\{\pm1\}^3$, so every window $(Y_n,Y_{n+1},Y_{n+2})$ is uniform and independent of $Z$, the pair $(Z,Y)$ is stationary, and $\E Y_0Y_1Y_2Y_3=\E Z_0=\frac12$.
+
+By induction $Y_n=Y_0^{e_0}Y_1^{e_1}Y_2^{e_2}F_n(Z)$, where $(e_0,e_1,e_2)$ depends only on $n\bmod4$ and equals $(1,0,0)$, $(0,1,0)$, $(0,0,1)$, $(1,1,1)$; each has odd weight. Hence for $k$ odd, and for $k=2$ with $h_1\not\equiv h_2\pmod4$, the product contains a nontrivial monomial in $(Y_0,Y_1,Y_2)$, and its expectation is $0$. Finally $Y_{n+4}=Z_nZ_{n+1}Y_n$, so $Y_0Y_{4m}=(-1)^N$ with $N=\#\big(D\cap[0,4m)\cap(4\Z+\{0,1\})\big)$, using that $D$ has no adjacent points. In each block exactly one of the offsets $\theta+1,\theta+3$ lies in $4\Z+\{0,1\}$, so conditioning on everything but one $\pi_j$ whose point can fall in $[0,4m)$ flips the parity of $N$ with probability $\frac12$; such a $j$ exists for every $m\ge1$ and $\theta$, so $\E Y_0Y_{4m}=0$. Replacing $Z$ by $-Z$ leaves $Z_nZ_{n+1}$ unchanged and gives $-\frac12$.
+\end{proof}
+
+The process of Theorem~\ref{thm:tq4half} does not satisfy the prime circle; that of Theorem~\ref{thm:tq4} does, at the smaller value $\frac1{27}$. Together they show that the lower-order inputs allow the full range $[-\frac12,\frac12]$ of Theorem~\ref{thm:G} at four points, and that the prime circle does not reduce it to $0$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=9cm,y=1cm,font=\small]
+\draw[thick] (-0.55,0) -- (0.55,0);
+\foreach \x/\l in {-0.5/{$-\frac12$},0/{$0$},0.5/{$\frac12$}} {\draw (\x,0.08) -- (\x,-0.08) node[below] {\l};}
+\draw[very thick] (0,0) -- (0,3) node[above] {tip};
+\fill (0,3) circle (1.5pt);
+\draw (0,3) -- (-0.5,0);
+\draw (0,3) -- (0.5,0);
+\draw[dashed] (0,3) -- (0.037,0);
+\fill (0.037,0) circle (1.5pt);
+\node[right,align=left] at (0.2,2.6) {four points:\\ $\frac1{27}$ (Thm.~\ref{thm:tq4}),\\ $\frac12$ (Thm.~\ref{thm:tq4half})};
+\node[left,align=right] at (-0.2,2.6) {centre stand: value $0$\\ two points (Thm.~\ref{thm:oai}),\\ odd points, log (\cite{TT18})};
+\node[below] at (0,-0.55) {legs at $\pm\frac12$: Theorem~\ref{thm:G}};
+\end{tikzpicture}
+\caption{The tent of correlation values. The legs at $\pm\frac12$ are proved for every $k$; the centre stand at $0$ is reached for two points and for odd $k$ with logarithmic averages. The dashed rod and the right leg are the four-point values allowed by the inputs of this section.}
+\label{fig:tent}
+\end{figure}
+
+We record the tent construction in finished form. A \emph{tent} for a shift tuple $\mathbf h=(h_1,\dots,h_k)$ is a sequence $\lambda^\sharp:\Z_{\ge1}\to\{\pm1\}$ (the rod) together with the $k$ legs $n+h_1,\dots,n+h_k$; its \emph{sag} is $\delta=\limsup_{X\to\infty}\frac1X\#\{n\le X:\lambda^\sharp(n)\ne\lambda(n)\}$.
+
+\begin{prop}[Bhattacharjee's tent]\label{prop:tent}
+For every tent with sag $\delta$,
+\[
+\limsup_{X\to\infty}\Big|\frac1X\sum_{n\le X}\prod_{i=1}^k\lambda(n+h_i)-\frac1X\sum_{n\le X}\prod_{i=1}^k\lambda^\sharp(n+h_i)\Big|\le2k\delta .
+\]
+In particular, if the rod satisfies Conjecture~\ref{conj:chowla} for $\mathbf h$, then $\limsup_X\big|\frac1X\sum_{n\le X}\prod_i\lambda(n+h_i)\big|\le2k\delta$, and Conjecture~\ref{conj:chowla} holds for $\mathbf h$ if there are rods satisfying it with sag tending to $0$.
+\end{prop}
+
+\begin{proof}
+The two products differ only if $\lambda^\sharp(n+h_i)\ne\lambda(n+h_i)$ for some $i$, and then they differ by $2$. For each $i$ the number of $n\le X$ with this property is at most the number of $m\le X+h_i$ where the rod and $\lambda$ disagree, which is at most $(\delta+o(1))X$. Summing over $i$ gives the bound.
+\end{proof}
+
+The following example shows that a rod can satisfy Conjecture~\ref{conj:chowla} exactly while its sag stays at $\frac12$. For $y\ge2$ put $\lambda_{\le y}(n)=\prod_{p\le y}(-1)^{v_p(n)}$, the Liouville function that counts only prime factors up to $y$.
+
+\begin{prop}[truncated rods]\label{prop:trunc}
+Let $y\ge5$. Then
+\[
+\lim_{X\to\infty}\frac1X\sum_{n\le X}\lambda_{\le y}(n)\lambda_{\le y}(n+1)\lambda_{\le y}(n+2)=0,
+\]
+and the rod $\lambda_{\le y}$ has sag exactly $\frac12$.
+\end{prop}
+
+\begin{proof}
+For $K\ge1$ let $\lambda_{\le y}^{(K)}(n)=\prod_{p\le y}(-1)^{\min(v_p(n),K)}$; it is periodic modulo $\prod_{p\le y}p^K$ and differs from $\lambda_{\le y}$ only when $p^K\mid n$ for some $p\le y$, a set of density at most $\sum_{p\le y}p^{-K}$. The product at $n,n+1,n+2$ therefore changes on a set of density at most $3\sum_{p\le y}p^{-K}$, which tends to $0$ as $K\to\infty$. For the periodic approximation, the Chinese remainder theorem makes the residues of $n$ modulo the different $p^K$ independent and uniform, so the mean factors as $\prod_{p\le y}c_p^{(K)}$, where $c_p^{(K)}$ is the mean of $\prod_{i=0}^2(-1)^{\min(v_p(n+i),K)}$ over $n$ modulo $p^K$. Letting $K\to\infty$, the limit exists and equals $\prod_{p\le y}c_p$ with $c_p=\lim_Kc_p^{(K)}$. For $p\ge3$ at most one of $n,n+1,n+2$ is divisible by $p$; this happens with probability $3/p$, and given $p\mid m$ the mean of $(-1)^{v_p(m)}$ is $-\sum_{j\ge0}(-1)^jp^{-j}(1-p^{-1})=-\frac{p-1}{p+1}$. Hence
+\[
+c_p=\Big(1-\frac3p\Big)-\frac3p\cdot\frac{p-1}{p+1}=\frac{p-5}{p+1},
+\]
+and $c_5=0$, so the limit is $0$ for $y\ge5$. For the sag, $\mathbf 1[\lambda\ne\lambda_{\le y}]=\frac12(1-\lambda\lambda_{\le y})$ and $\lambda\lambda_{\le y}$ is the completely multiplicative function equal to $-1$ at primes $p>y$ and to $1$ at primes $p\le y$. Since $\sum_{p>y}2/p=\infty$, Wirsing's theorem gives it mean $0$, so the sag is $\frac12$.
+\end{proof}
+
+\subsection*{An indefinite pairing on the shifted products}
+Fix a sequence $X_m\to\infty$ along which every logarithmic correlation
+\[
+u(\mathbf h)=\lim_{m\to\infty}\frac1{\log X_m}\sum_{n\le X_m}\frac{\lambda(n+h_1)\cdots\lambda(n+h_k)}n
+\]
+converges; it exists by a diagonal argument, as there are countably many tuples. Logarithmic Chowla of order $k$ is the statement that $u(\mathbf h)=0$ for every $k$-tuple of distinct shifts and every such sequence. For a finite set $\mathcal P$ of $N$ primes, attach to a $k$-tuple $\mathbf h$ the \emph{dilation vector} $c(\mathbf h)=\big(u(\mathbf h),(u(p\mathbf h))_{p\in\mathcal P}\big)\in\R^{1+N}$, and equip $\R^{1+N}$ with the Lorentzian pairing
+\[
+B(x,y)=x_0y_0-\frac1N\sum_{p\in\mathcal P}x_py_p ,
+\]
+of signature $(1,N)$, the analogue of the intersection pairing with one positive direction. Put $e_k=(1,(-1)^k,\dots,(-1)^k)$; then $B(e_k,e_k)=0$, so $e_k$ lies on the light cone.
+
+We say that the \emph{circle identity holds with error $\eta$} for $\mathbf h$ and $\mathcal P$ if $|B(c(\mathbf h),e_k)|\le\eta$, that is,
+\[
+\Big|u(\mathbf h)-(-1)^k\frac1N\sum_{p\in\mathcal P}u(p\mathbf h)\Big|\le\eta .
+\]
+This is the identity behind the entropy decrement of \cite{Tao16,TT18}: by $\lambda(pn+ph_i)=-\lambda(n+h_i)$ and the dilation invariance of logarithmic averages, $u(\mathbf h)$ equals $(-1)^k$ times the average of $p\mathbf 1[p\mid n]\prod_i\lambda(n+ph_i)$, and the entropy decrement argument replaces $p\mathbf 1[p\mid n]$ by $1$ on average over $p\in\mathcal P=(P,2P]$ for all $P$ outside a set of scales of logarithmic density zero, for any finite family of tuples simultaneously. We use the identity only as a hypothesis with an explicit error.
+
+\begin{lem}[light-cone lemma]\label{lem:lightcone}
+Let $x\in[-1,1]^{1+N}$ and $\sigma=\pm1$, $e=(1,\sigma,\dots,\sigma)$. If $|B(x,e)|\le\eta$, then
+\[
+B(x,x)\le 2\eta-\frac1N\sum_{p}\big(x_p-\bar x\big)^2,\qquad \bar x=\frac1N\sum_px_p .
+\]
+In particular $B(x,x)\le2\eta$, and if $\eta=0$ then $B(x,x)=0$ only when $x$ is a multiple of $e$.
+\end{lem}
+
+\begin{proof}
+$B(x,x)=x_0^2-\bar x^2-\frac1N\sum_p(x_p-\bar x)^2$, and $x_0^2-\bar x^2=(x_0-\sigma\bar x)(x_0+\sigma\bar x)$ with $|x_0-\sigma\bar x|=|B(x,e)|\le\eta$ and $|x_0+\sigma\bar x|\le2$. If $\eta=0$ and $B(x,x)=0$, all $x_p$ equal $\bar x=\sigma x_0$.
+\end{proof}
+
+This is the Hodge index theorem in its light-cone form: a vector orthogonal to an isotropic vector is not timelike. For $\lambda$ it reads as follows.
+
+\begin{thm}[Chowla index inequality]\label{thm:index}
+If the circle identity holds with error $\eta$ for $\mathbf h$ and $\mathcal P$, then
+\[
+u(\mathbf h)^2\le\frac1N\sum_{p\in\mathcal P}u(p\mathbf h)^2-\frac1N\sum_{p\in\mathcal P}\big(u(p\mathbf h)-\bar u\big)^2+2\eta ,\qquad \bar u=\frac1N\sum_pu(p\mathbf h).
+\]
+If it holds with error $\eta$ at $r$ successive stages, for $\mathbf h$ with $\mathcal P_1$, then for every $p_1\mathbf h$ with $\mathcal P_2$, and so on, then
+\[
+u(\mathbf h)^2\le\frac1{N_1\cdots N_r}\sum_{p_1\in\mathcal P_1,\dots,p_r\in\mathcal P_r}u(p_1\cdots p_r\mathbf h)^2+2r\eta .
+\]
+\end{thm}
+
+\begin{proof}
+The first inequality is Lemma~\ref{lem:lightcone} for $x=c(\mathbf h)$. The second follows by applying the first to each $p_1\cdots p_{i}\mathbf h$ and averaging, dropping the variance terms.
+\end{proof}
+
+\begin{prop}[equality on the light cone]\label{prop:isotropic}
+For the process of Theorem~\ref{thm:tq4} and $k=4$, the dilation vector of $\mathbf h=(0,1,2,3)$ is $\frac1{27}e_4$ for every $\mathcal P$. It satisfies the circle identity with $\eta=0$ and equality in Lemma~\ref{lem:lightcone}, and its correlation is not zero.
+\end{prop}
+
+\begin{proof}
+By Theorem~\ref{thm:tq4}(3),(4), $c(p\mathbf h)=c(\mathbf h)=\frac1{27}$ for every prime $p$.
+\end{proof}
+
+\begin{thm}[the inward pull: strict index implies Chowla]\label{thm:strict}
+Let $k\ge2$. Suppose there is $\kappa>0$ such that for every $k$-tuple $\mathbf h$ and every $\eta>0$ there are arbitrarily large $P$ for which, with $\mathcal P=(P,2P]$, the \emph{strict index inequality}
+\[
+\frac1N\sum_{p\in\mathcal P}u(p\mathbf h)^2\ \ge\ (1+\kappa)\,u(\mathbf h)^2-\eta
+\]
+holds. Then $u(\mathbf h)=0$ for every $k$-tuple, that is, logarithmic Chowla of order $k$ holds along $(X_m)$.
+\end{thm}
+
+\begin{proof}
+Let $\mathbf h$ be given and $r\ge1$. Applying the hypothesis to $\mathbf h$, then to each of the finitely many tuples $p_1\mathbf h$, and so on, and averaging as in Theorem~\ref{thm:index}, gives
+$u(\mathbf h)^2\le(1+\kappa)^{-r}+r\eta$, since $|u|\le1$.\footnote{Write $A_i$ for the average of $u^2$ over the tuples $p_1\cdots p_i\mathbf h$ with $p_j\in\mathcal P_j$. The hypothesis, averaged over the tuples at stage $i$, gives $A_{i+1}\ge(1+\kappa)A_i-\eta$, hence $A_0\le(1+\kappa)^{-1}(A_1+\eta)\le\dots\le(1+\kappa)^{-r}A_r+\eta\sum_{i\ge1}(1+\kappa)^{-i}\le(1+\kappa)^{-r}+r\eta$, using $A_r\le1$.} Let $\eta\to0$ and then $r\to\infty$.
+\end{proof}
+
+The circle identity is not used in this implication; its role is Theorem~\ref{thm:index}, which shows that the defect between the two sides of the strict inequality is the variance of the dilates, up to $2\eta$.
+
+For $\lambda$ itself the structure theorem of Tao and Teräväinen makes the pull rigid at even orders.
+
+\begin{thm}[dilation rigidity]\label{thm:rigid}
+Let $k$ be even and $\mathbf h$ a $k$-tuple of distinct integers. For every $\varepsilon>0$ there is $q\ge1$ with $|u(b\mathbf h)-u(\mathbf h)|\le2\varepsilon$ for every $b\ge1$ coprime to $q$. In particular $u(p\mathbf h)\to u(\mathbf h)$ as the prime $p\to\infty$.
+\end{thm}
+
+\begin{proof}
+Put $f(a)=u(a\mathbf h)$. By \cite[Thm.~1.3]{TT19}, applied to $g_1=\dots=g_k=\lambda$ along the sequence $X_m$, the product $\lambda^k=1$ pretends to the trivial character, so for every $\varepsilon$ there is a $q$-periodic $f_\varepsilon$ with $\sup_a|f(a)-f_\varepsilon(a)|\le\varepsilon$ and $f_\varepsilon(ab)=f_\varepsilon(a)$ whenever $(b,q)=1$. Then $|f(b)-f(1)|\le|f(b)-f_\varepsilon(b)|+|f_\varepsilon(1)-f(1)|\le2\varepsilon$.
+\end{proof}
+
+\begin{cor}[the pull is Chowla, tuple by tuple]\label{cor:pulleq}
+Let $k$ be even and $\kappa>0$. The strict index inequality holds at $\mathbf h$ with errors $\eta_j\to0$ along some $P_j\to\infty$ if and only if $u(\mathbf h)=0$.
+\end{cor}
+
+\begin{proof}
+By Theorem~\ref{thm:rigid} and $|u|\le1$, $\frac1N\sum_{p\in\mathcal P}u(p\mathbf h)^2=u(\mathbf h)^2+o(1)$ as $P\to\infty$. So the inequality gives $\kappa u(\mathbf h)^2\le o(1)+\eta_j$, hence $u(\mathbf h)=0$. Conversely, if $u(\mathbf h)=0$ its right side is $-\eta\le0$.
+\end{proof}
+
+For odd $k$ the pull holds for every tuple, because $u\equiv0$ by \cite{TT18}. For even $k$, Corollary~\ref{cor:pulleq} shows that the light-cone inequality of Theorem~\ref{thm:index} is asymptotically an equality for $\lambda$, and that the pull at a single tuple is already equivalent to Chowla's conjecture at that tuple; no weaker form of the pull exists for $\lambda$ at four points.
+
+\begin{prop}[splitting the quadrant and the tent]\label{prop:split}
+Fix $k$ and a $k$-tuple $\mathbf h$. Let $\lambda^\sharp$ be a rod of sag $\delta$, so that by the logarithmic form of Proposition~\ref{prop:tent} its correlations $u^\sharp$ satisfy $|u-u^\sharp|\le2k\delta$ on every tuple. Then:
+\begin{enumerate}
+\item if $\lambda^\sharp$ satisfies the strict index inequality for $\mathbf h$ with constant $\kappa$ and error $\eta$, then $\lambda$ satisfies it with constant $\kappa$ and error $\eta+(8+4\kappa)k\delta$;
+\item if $\lambda^\sharp$ satisfies the strict index inequality with constant $\kappa$ for all tuples, with errors tending to $0$, then $u^\sharp\equiv0$ and $|u(\mathbf h)|\le2k\delta$;
+\item for each split $\{1,\dots,k\}=S\sqcup S^c$, the same holds with $\prod_i\lambda(n+h_i)$ replaced by the pair $(w_S,w_{S^c})$ and $k\delta$ replaced by $|S|\delta$ and $|S^c|\delta$ in the two factors.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+(1) Since $|u|,|u^\sharp|\le1$, $|u^2-(u^\sharp)^2|\le4k\delta$ on every tuple. Hence $\frac1N\sum_pu(p\mathbf h)^2\ge\frac1N\sum_pu^\sharp(p\mathbf h)^2-4k\delta\ge(1+\kappa)u^\sharp(\mathbf h)^2-\eta-4k\delta\ge(1+\kappa)u(\mathbf h)^2-\eta-(8+4\kappa)k\delta$. (2) Theorem~\ref{thm:strict} applied to $\lambda^\sharp$ gives $u^\sharp\equiv0$, and the tent gives the bound. (3) Apply Proposition~\ref{prop:tent} to each block separately: a block of size $m$ changes by at most $2m\delta$.
+\end{proof}
+
+\section{Linear forms, the full shift conjecture and a barrier for polynomials}\label{sec:linear}
+
+\begin{thm}[Vojdanovski {\cite[Theorem~1]{Voj26}}]\label{thm:voj}
+Fix $k\ge1$ and integers $a_{j}>0$ and $b_{j}$, $1\le j\le k$, with $a_{i}b_{j}\ne a_{j}b_{i}$ for $i\ne j$. For every periodic $c\colon\Z\to\C$,
+\[
+\sum_{1\le n\le x}c(n)\prod_{j=1}^{k}\lambda(a_{j}n+b_{j})=o(x)\qquad(x\to\infty),
+\]
+terms with non-positive arguments being omitted.
+\end{thm}
+
+\begin{cor}[the shift conjecture]\label{cor:fullshift}
+Assume Theorem~\ref{thm:voj}. Then Conjecture~\ref{conj:chowla} holds for every $k$ and all distinct shifts. Every sign pattern $(H,\epsilon)$ with $|H|=k$ has natural density $2^{-k}$, in $\N$ and in every fixed arithmetic progression. For every $k\ge2$ and $d\ge1$, $P_{k,d}(X)\to0$; and for every $\varepsilon>0$ and $H$, the exceptional set of Theorem~\ref{thm:F} is empty for $X$ large.
+\end{cor}
+
+\begin{proof}
+Theorem~\ref{thm:voj} with $c=1$, $a_{j}=1$ and $b_{j}=h_{j}$ is Conjecture~\ref{conj:chowla}. Applied to every non-empty subset of $H$, it gives the hypothesis of Theorem~\ref{thm:C} with natural weights, hence the density $2^{-k}$; with $c$ the indicator of a residue class it gives the same in every progression. The statements on $P_{k,d}$ and on $f_{X}(h)$ are the cases $h_{j}=(j-1)d$ and $(h_{1},\dots,h_{k-1},h)$.
+\end{proof}
+
+So the extremal processes of Sections~\ref{sec:models} and~\ref{sec:tq}, whose higher correlations are $\frac1{27}$, $\frac13$ or $\pm\frac12$, are not models of $\lambda$: they show what the two-point information alone allows, which is all that Sections~\ref{sec:half}--\ref{sec:tq} use.
+
+The next theorem concerns sequences $x\colon\N_{\ge1}\to\{\pm1\}$ in place of $\lambda$. We say that $x$ \emph{satisfies the linear Chowla property} if the conclusion of Theorem~\ref{thm:voj} holds with $x$ in place of $\lambda$, for every $k$, every periodic $c$ and every admissible family of affine forms.
+
+\begin{thm}[a barrier for polynomials]\label{thm:barrier}
+Let $P\in\Z[x]$ have degree $e\ge2$ and positive leading coefficient, and let $\psi\colon P(\N)\cap\N_{\ge1}\to\{\pm1\}$ be arbitrary. There is a sequence $x\colon\N_{\ge1}\to\{\pm1\}$ with the linear Chowla property and with $x(P(n))=\psi(P(n))$ whenever $P(n)\ge1$. In particular, for $\psi\equiv1$, $\frac1X\sum_{n\le X}x(P(n))\to1$.
+\end{thm}
+
+\begin{proof}
+\emph{Step 1: random signs have the linear Chowla property.} Let $(\xi_{m})_{m\ge1}$ be independent uniform random signs. A periodic $c$ is a finite linear combination of indicators of residue classes, so it suffices to treat $c=\mathbf 1_{n\equiv r\,(q)}$, and there are countably many choices of $(k,(a_{j},b_{j}),q,r)$; it is enough to show that each holds almost surely. Fix one, put $Y_{n}=c(n)\prod_{j}\xi_{a_{j}n+b_{j}}$ and $S_{X}=\sum_{n\le X}Y_{n}$. Two non-proportional forms take the same value at most once, so for $n\ge n_{0}$ the $k$ indices $a_{j}n+b_{j}$ are distinct and positive, and $\E Y_{n}=0$. The variables $Y_{n}$ and $Y_{n'}$ are independent unless $a_{i}n+b_{i}=a_{j}n'+b_{j}$ for some $i,j$, which for fixed $n$ allows at most $k^{2}$ values of $n'$. Hence $\E S_{X}^{2}\le(k^{2}+1)X+O(1)$, and by Chebyshev's inequality and the Borel--Cantelli lemma along $X=m^{2}$, almost surely $S_{m^{2}}=o(m^{2})$. For $m^{2}\le X<(m+1)^{2}$ we have $|S_{X}-S_{m^{2}}|\le2m+1$, so $S_{X}=o(X)$.
+
+\emph{Step 2: changing the values on $P(\N)$.} Fix a sequence $\xi$ with the linear Chowla property, which exists by Step~1, and define $x(m)=\psi(m)$ for $m\in P(\N)$ and $x(m)=\xi_{m}$ otherwise. Since $P$ has degree $e\ge2$ and positive leading coefficient, $\#\{m\le Y:m\in P(\N)\}\ll_{P}Y^{1/e}\le Y^{1/2}$. For admissible data as above, the products $\prod_{j}x(a_{j}n+b_{j})$ and $\prod_{j}\xi_{a_{j}n+b_{j}}$ differ only for $n$ with some $a_{j}n+b_{j}\in P(\N)$, and the number of such $n\le X$ is at most $\sum_{j}\#\{m\le a_{j}X+|b_{j}|:m\in P(\N)\}\ll X^{1/2}$. So the two sums differ by $O(\|c\|_{\infty}X^{1/2})=o(X)$, and $x$ has the linear Chowla property; by construction $x(P(n))=\psi(P(n))$.
+\end{proof}
+
+\begin{prop}[no rate from the linear property]\label{prop:norate}
+Let $\varepsilon(X)\to0$ as $X\to\infty$. There is a sequence $x\colon\N_{\ge1}\to\{\pm1\}$ with the linear Chowla property such that $\frac1X\sum_{n\le X}x(n)x(n+1)\ge\varepsilon(X)$ for infinitely many integers $X$.
+\end{prop}
+
+\begin{proof}
+Replacing $\varepsilon$ by $\varepsilon^{*}(X)=\max\big(\sup_{Y\ge X}\varepsilon(Y),X^{-1/4}\big)$, which tends to $0$, is non-increasing and satisfies $\varepsilon^{*}\ge\varepsilon$, we may assume that $\varepsilon$ is non-increasing and $\varepsilon(X)\ge X^{-1/4}$. Fix $X_{0}\ge16$ with $\varepsilon(X)\le\frac14$ for $X\ge X_{0}$.
+
+Let $\xi$ be as in Step~1 of the proof of Theorem~\ref{thm:barrier}. The variables $\eta_{n}=\xi_{n}\xi_{n+1}$ are independent uniform signs, because $(\xi_{1},\eta_{1},\eta_{2},\dots)$ determines $\xi$ and is uniformly distributed. By Hoeffding's inequality $\mathbb P\big(|\sum_{n\le N}\eta_{n}|>\frac14N^{3/4}\big)\le2e^{-N^{1/2}/32}$, which is summable, so almost surely $|\sum_{n\le N}\xi_{n}\xi_{n+1}|\le\frac14N^{3/4}$ for all large $N$. Fix $\xi$ with this property and the linear Chowla property.
+
+Choose integers $N_{1}<N_{2}<\cdots$ inductively and put $L_{j}=\lceil4\varepsilon(N_{j})N_{j}\rceil$ and $B_{j}=(N_{j},N_{j}+L_{j}+1]\cap\Z$. Take $N_{j}$ so large that $N_{j}\ge X_{0}$, $N_{j}>N_{j-1}+L_{j-1}+1$, $N_{j}\ge j\sum_{i<j}(L_{i}+2)$ and $\sum_{i<j}(L_{i}+2)\le\frac18N_{j}^{3/4}$, and that the bound on $\sum_{n\le N}\xi_{n}\xi_{n+1}$ holds for $N=N_{j}$. Let $M=\bigcup_{j}B_{j}$, and put $x(m)=1$ for $m\in M$ and $x(m)=\xi_{m}$ otherwise.
+
+The set $M$ has density zero: for $N_{j}\le X<N_{j+1}$, $\#(M\cap[1,X])\le\sum_{i<j}(L_{i}+2)+L_{j}+1\le X/j+4\varepsilon(N_{j})X+2$. As in Step~2 of the proof of Theorem~\ref{thm:barrier}, the products $\prod_{j}x(a_{j}n+b_{j})$ and $\prod_{j}\xi_{a_{j}n+b_{j}}$ then differ for $o(X)$ values of $n\le X$, so $x$ has the linear Chowla property.
+
+Let $X_{j}=N_{j}+L_{j}$. The terms with $N_{j}<n\le X_{j}$ contribute $L_{j}$, since $n,n+1\in B_{j}$. Among $n\le N_{j}$, the term $x(n)x(n+1)$ differs from $\xi_{n}\xi_{n+1}$ only if $n$ or $n+1$ lies in $\bigcup_{i<j}B_{i}\cup\{N_{j}+1\}$, and this happens for at most $2\big(\sum_{i<j}(L_{i}+1)+1\big)$ values of $n$, each changing the term by at most $2$. Hence
+\[
+\sum_{n\le X_{j}}x(n)x(n+1)\ge L_{j}-\tfrac14N_{j}^{3/4}-4\Big(\sum_{i<j}(L_{i}+2)+1\Big)\ge4\varepsilon(N_{j})N_{j}-\tfrac34N_{j}^{3/4}-4\ge3\varepsilon(N_{j})N_{j},
+\]
+using $N_{j}^{3/4}\ge16$ and $N_{j}^{3/4}\le\varepsilon(N_{j})N_{j}$. Since $X_{j}\le N_{j}(1+4\varepsilon(N_{j}))+1\le3N_{j}$ and $\varepsilon$ is non-increasing, $\frac1{X_{j}}\sum_{n\le X_{j}}x(n)x(n+1)\ge\varepsilon(N_{j})\ge\varepsilon(X_{j})$.
+\end{proof}
+
+Two-point decay for $\lambda$ does come with a rate, $(\log X)^{-c}$ by \cite{OAI26}; Proposition~\ref{prop:norate} shows that this rate comes from the multiplicativity of $\lambda$ and not from the linear correlations, and Theorem~\ref{thm:voj} as stated gives none at higher order.
+
+\begin{rem}[what the barrier leaves]\label{rem:barrier}
+The sequences of Theorem~\ref{thm:barrier} and Proposition~\ref{prop:norate} are not multiplicative. We do not know whether a completely multiplicative function $f\colon\N_{\ge1}\to\{\pm1\}$ can have the linear Chowla property while $\frac1X\sum_{n\le X}f(n^{2}+1)$ does not tend to $0$. A positive answer would show that even the multiplicative structure together with the linear correlations does not decide the quadratic case, and a negative answer would reduce the case $n^{2}+1$ of Chowla's conjecture to Theorem~\ref{thm:voj}. Over $\mathbb F_{q}[u]$ the analogue of the polynomial case is known in degree two for some values of $q$, by Sawin and Shusterman \cite{SS22b}, with geometric methods that have no counterpart over $\Z$.
+\end{rem}
+
+\section{What is proved without hypotheses}\label{sec:uncond}
+
+We record the theorems that bear on Conjecture~\ref{conj:chowla}. The first seven do not use the Riemann hypothesis; the last uses the Dirichlet case of the theorem on zeros of Dedekind zeta functions in the preprint \cite{OAI26b}.
+
+\begin{enumerate}
+\item \emph{Short intervals.} Matomäki and Radziwiłł \cite{MR16} proved that $\frac1h\sum_{x<n\le x+h}\lambda(n)\to0$ for almost all $x\le X$ as soon as $h=h(X)\to\infty$. This is a one-point statement at every scale, far beyond what RH gives for individual short intervals.
+\item \emph{Averaged Chowla.} Matomäki, Radziwiłł and Tao \cite{MRT15} proved \eqref{eq:mrt}: Conjecture~\ref{conj:chowla} holds for almost all shift vectors, and Theorem~\ref{thm:D} turns this into the equidistribution of every sign pattern for almost all shift vectors.
+\item \emph{Sign patterns.} Matomäki, Radziwiłł and Tao \cite{MRT16} proved that all eight sign patterns of length three occur with positive lower natural density, and that at least $k+5$ of the $2^k$ patterns of length $k$ occur with positive density.
+\item \emph{Two-point logarithmic Chowla.} Tao \cite{Tao16} proved $\frac1{\log N}\sum_{n\le N}\frac{\lambda(n)\lambda(n+h)}n\to0$ for every $h\ge1$, using \cite{MR16} together with an entropy decrement argument. Helfgott and Radziwiłł \cite{HR21} gave a quantitative version with a different, graph-theoretic method.
+\item \emph{Local uniformity on small sets.} Kanigowski, Lemańczyk, Richter and Teräväinen \cite{KLRT23} proved that $\lambda$ has logarithmically averaged local uniformity against $e(h\alpha)$ with the supremum over $\alpha$ in any closed null set, and against $e(h^t\alpha)$ for $\alpha$ in any set of upper box-counting dimension less than $1/t$.
+\item \emph{Odd orders.} Tao and Teräväinen \cite{TT18,TT19} proved the logarithmic Chowla conjecture for every odd $k$.
+\item \emph{Two-point natural averages.} The preprint \cite{OAI26} proves $\sum_{n\le X}\lambda(a_1n+b_1)\lambda(a_2n+b_2)\ll X(\log X)^{-c}$ for every fixed pair of non-proportional affine forms, with an absolute $c>0$. For $a_1=a_2=1$ this is Conjecture~\ref{conj:chowla} for $k=2$ with natural averages.
+\item \emph{Linear forms of every order.} Vojdanovski \cite{Voj26} proves Theorem~\ref{thm:voj}, which contains Conjecture~\ref{conj:chowla} for every $k$ with natural averages (Corollary~\ref{cor:fullshift}). His proof uses the Dirichlet case of the theorem on zeros of Dedekind zeta functions in the preprint \cite{OAI26b} for one prime-sum estimate, and gives no rate of convergence.
+\end{enumerate}
+Moreno Borrallo has posted claimed proofs of Conjecture~\ref{conj:chowla} for $\mu$ at every order \cite{Mor26a} and, by a different dispersion argument restricted to two points, of the two-point case \cite{Mor26b}. These preprints have not been refereed; we have not checked them and do not use them.
+
+\appendix
+\section{The BB-$p$ objects}\label{app:bbp}
+
+This appendix constructs the two BB-$p$ objects and proves their properties. The only result taken from the literature is the theorem of Carmon and Rudnick \cite{CR14} on Chowla's conjecture for $\mathbb F_q[T]$ in the limit $q\to\infty$; for fixed odd $q$, large in terms of the order, Chowla's conjecture over $\mathbb F_q[T]$ was proved by Sawin and Shusterman \cite{SS22}.
+
+Throughout, $p$ is an odd prime and $\mathbb F_p[T]$ is the polynomial ring over the field with $p$ elements. For a nonzero $F\in\mathbb F_p[T]$ let $\Omega(F)$ be the number of irreducible factors of $F$ counted with multiplicity (units have $\Omega=0$), and put $\lambda_T(F)=(-1)^{\Omega(F)}$, $\lambda_T(0)=0$. Thus $\lambda_T(cF)=\lambda_T(F)$ for $c\in\mathbb F_p^\times$, and $\lambda_T(F)=\mu_T(F)$, the M\"obius function of $\mathbb F_p[T]$, whenever $F$ is squarefree.
+
+\begin{defn}[BB-$p$ objects]\label{def:bbp}
+\textup{(i)} The \emph{BB-$p$ digit object} is the map $\varphi_p:\Z_{\ge0}\to\mathbb F_p[T]$, $\varphi_p\big(\sum_{i\ge0}a_ip^i\big)=\sum_{i\ge0}a_iT^i$, where $0\le a_i<p$ are the base-$p$ digits, together with the sign function $\lambda_p=\lambda_T\circ\varphi_p$ on $\Z_{\ge0}$.
+
+\textup{(ii)} Fix distinct monic irreducible polynomials $P_1,P_2,\dots$ in $\mathbb F_p[T]$ (there are infinitely many), and let $\ell_1<\ell_2<\cdots$ be the rational primes. The \emph{BB-$p$ multiplicative object} is the map $\Phi_p:\Z_{\ge1}\to\mathbb F_p[T]$, $\Phi_p\big(\prod_j\ell_j^{a_j}\big)=\prod_jP_j^{a_j}$.
+\end{defn}
+
+\begin{prop}\label{prop:Phi}
+$\Phi_p$ is injective and completely multiplicative, and $\lambda_T(\Phi_p(n))=\lambda(n)$ for every $n\ge1$.
+\end{prop}
+
+\begin{proof}
+Multiplicativity is the definition. Unique factorisation in $\mathbb F_p[T]$ and the distinctness of the $P_j$ give injectivity, and $\Omega(\Phi_p(n))=\sum_ja_j=\Omega(n)$.
+\end{proof}
+
+\begin{prop}\label{prop:phi}
+Let $n\ge0$ and $0\le h<p$.
+\begin{enumerate}
+\item If the last digit $a_0$ of $n$ satisfies $a_0<p-h$, then $\varphi_p(n+h)=\varphi_p(n)+h$. Among $0\le n<p^m$ this fails for at most $hp^{m-1}$ values of $n$.
+\item $\varphi_p(pn)=T\varphi_p(n)$, hence $\lambda_p(pn)=-\lambda_p(n)$ for $n\ge1$.
+\item If $\ell<p$ is a prime and every digit of $n\ge1$ is less than $p/\ell$, then $\varphi_p(\ell n)=\ell\,\varphi_p(n)$, hence $\lambda_p(\ell n)=+\lambda_p(n)$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+(1) Adding $h$ changes only the last digit, to $a_0+h<p$; the exceptional $n<p^m$ are those with $a_0\in[p-h,p)$, and there are $hp^{m-1}$ of them. (2) Multiplying by $p$ shifts the digits; $T$ is irreducible. (3) No digit of $\ell n$ produces a carry, so the digits of $\ell n$ are $\ell a_i$, and $\ell$ is a unit of $\mathbb F_p$.
+\end{proof}
+
+\begin{prop}\label{prop:nohom}
+There is no injective map $\psi:\Z_{\ge1}\to\mathbb F_p[T]$ with $\psi(a+b)=\psi(a)+\psi(b)$ for all $a,b$. In particular no map respects both addition and multiplication and is injective, and every map that respects both satisfies $\lambda_T(\psi(n))=\lambda_T(\psi(1))$ or $\psi(n)=0$ for all $n$.
+\end{prop}
+
+\begin{proof}
+Additivity gives $\psi(n)=n\psi(1)$, so $\psi(p)=\psi(2p)=0$. If $\psi$ is also multiplicative then $\psi(1)$ is $0$ or $1$, and $\psi(n)=n\cdot1\in\mathbb F_p$ is $0$ or a unit, with $\lambda_T=1$.
+\end{proof}
+
+Proposition~\ref{prop:Phi} keeps $\lambda$ and loses addition; Proposition~\ref{prop:phi} keeps addition up to carries and keeps the dilation by $p$, but reverses the sign of the dilation by every prime $\ell<p$; Proposition~\ref{prop:nohom} shows that one of the two must be lost. The two objects behave like the two polarisations $h_+$ and $h_\times$ of a plane gravitational wave: $\varphi_p$ carries the additive mode and $\Phi_p$ the multiplicative mode. For a wave the two modes are exchanged by a rotation through $45^\circ$ about the direction of propagation; Proposition~\ref{prop:nohom} says that here no such rotation exists, since a map carrying both modes collapses to the prime field. In the null-tetrad description of a wave the two modes form one complex field $\Psi=h_+-ih_\times$, and the rotation acts by a phase. The following proposition is the precise form of the statement that no such rotation exists for $\lambda$.
+
+\begin{prop}[no rotation between the modes]\label{prop:norot}
+Let $p$ be a prime. There is no map $\sigma:\Z_{\ge1}\to\Z_{\ge1}$ with $\lambda\circ\sigma=\lambda$ and $\sigma(n+1)=p\,\sigma(n)$ for all $n$. More generally, for every map $\sigma$ with $\sigma(n+1)=p\,\sigma(n)$, the sequence $\lambda\circ\sigma$ is the alternating sequence $\pm(-1)^n$, so it agrees with $\lambda$ on $\{1,\dots,X\}$ in a proportion that tends to $\frac12$.
+\end{prop}
+
+\begin{proof}
+From $\sigma(n+1)=p\sigma(n)$ and $\lambda(pm)=-\lambda(m)$ we get $\lambda(\sigma(n))=(-1)^{n-1}\lambda(\sigma(1))$. If $\lambda\circ\sigma=\lambda$ then $\lambda(n+1)=-\lambda(n)$ for every $n$, which fails at $n=2$ since $\lambda(2)=\lambda(3)=-1$. For the second statement, $\frac1X\sum_{n\le X}\lambda(n)(-1)^n\to0$: since $(-1)^n=2\cdot\mathbf 1[2\mid n]-1$, this is $\frac2X\sum_{m\le X/2}\lambda(2m)-\frac1X\sum_{n\le X}\lambda(n)=-\frac2X\sum_{m\le X/2}\lambda(m)+o(1)=o(1)$ by the prime number theorem.
+\end{proof}
+
+A spinor changes sign under a full turn, and $\lambda$ changes sign under every prime dilation, so the natural correction is to let the rotation carry a variable dilation and a sign. Call a \emph{spinor rotation adjusted to $\lambda$} a pair $(\sigma,s)$ with $\sigma(n+1)=p^{a(n)}\sigma(n)$ for integers $a(n)\ge0$ and $s:\Z_{\ge1}\to\{\pm1\}$, and its rod $\lambda^{\sigma,s}(n)=s(n)\lambda(\sigma(n))$.
+
+\begin{prop}[spinor rotations]\label{prop:spinor}
+For every spinor rotation adjusted to $\lambda$, \[\lambda^{\sigma,s}(n)=\pm s(n)(-1)^{a(1)+\dots+a(n-1)},\]a sign sequence that does not depend on the values of $\lambda$ off the orbit point $\sigma(1)$. In particular:
+\begin{enumerate}
+\item if $s(n)(-1)^{a(1)+\dots+a(n-1)}$ is periodic in $n$, the rod has sag $\frac12$ against $\lambda$;
+\item the rod has sag $0$ if and only if $s(n)=\pm\lambda(n)(-1)^{a(1)+\dots+a(n-1)}$ for almost all $n$, and then its correlations are those of $\lambda$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Induction gives \[\lambda(\sigma(n))=(-1)^{a(1)+\dots+a(n-1)}\lambda(\sigma(1)).\] (1) The sag is $\frac12-\frac12\lim\frac1X\sum_{n\le X}\lambda(n)t(n)$ for the periodic sign $t$, and the limit is $0$ by the prime number theorem in arithmetic progressions, since $\lambda$ has mean $0$ on every progression. (2) Sag $0$ means $\lambda^{\sigma,s}=\lambda$ outside a set of density $0$, and the correlations of two sign sequences that agree outside density $0$ are equal.
+\end{proof}
+
+The spinor adjustment therefore either leaves the sag at $\frac12$ or reaches sag $0$ only by writing $\lambda$ into the sign $s$, which returns the original correlations. So a rotation that turns the shift into a dilation produces a rod of sag exactly $\frac12$, the same value as the truncated rods of Proposition~\ref{prop:trunc} and the digit rod $\lambda_p$. On the digit side the correlations do vanish, with an explicit rate.
+
+\begin{thm}\label{thm:bbp}
+Let $k\ge2$ and $m\ge3$, and let $0\le h_1<\dots<h_k=H<p$ be integers. Then
+\[
+\Big|\frac1{p^m}\sum_{0\le n<p^m}\lambda_p(n+h_1)\cdots\lambda_p(n+h_k)\Big|\le\frac{4km}{\sqrt p}+\frac{6km^2+2k+4H+2}{p}.
+\]
+In particular, for fixed $k$, $m$ and shifts, these $k$-point correlations of $\lambda_p$ tend to $0$ as $p\to\infty$.
+\end{thm}
+
+\begin{proof}
+For $d\ge1$ put
+\[
+S_d=\sum_{\deg F=d}\ \prod_{j=1}^k\lambda_T(F+h_j),
+\]
+the sum over all $F\in\mathbb F_p[T]$ of degree exactly $d$. As $n$ runs over $[p^d,p^{d+1})$, $\varphi_p(n)$ runs once over the polynomials of degree $d$, and by Proposition~\ref{prop:phi}(1) the summand at $n$ equals the summand of $S_d$ at $F=\varphi_p(n)$ unless the last digit of $n$ is at least $p-H$; there are $Hp^d$ such $n$, and each changes the sum by at most $2$. The $n<p$ contribute at most $p$. Hence
+\[
+\Big|\sum_{n<p^m}\prod_j\lambda_p(n+h_j)-\sum_{d=1}^{m-1}S_d\Big|\le p+2H\sum_{d=1}^{m-1}p^d\le p+4Hp^{m-1}.
+\]
+For $d=1$ we use $|S_1|\le p^2$. We may assume that $p$ is odd, since for $p=2$ the right side of the theorem exceeds $1$. Let $d\ge2$. Writing $F=cG$ with $c\in\mathbb F_p^\times$ and $G$ monic, $\lambda_T(cG+h_j)=\lambda_T(G+\alpha_j)$ with $\alpha_j=h_j/c\in\mathbb F_p$; the $\alpha_j$ are distinct because $0\le h_j<p$, and $\deg\alpha_j\le0<d$. For each $j$ the number of monic $G$ of degree $d$ with $G+\alpha_j$ not squarefree is $p^{d-1}$, the number of non-squarefree monic polynomials of degree $d\ge2$ \cite[Prop.~2.3]{Ros02}.\footnote{There are $p^d$ monic polynomials of degree $d$, and for $d\ge2$ exactly $p^d-p^{d-1}$ of them are squarefree; the translate $G\mapsto G+\alpha_j$ is a bijection of the monic polynomials of degree $d$.} Off these $kp^{d-1}$ polynomials, $\lambda_T=\mu_T$ in every factor, and on them the two products differ by at most $1$. Theorem~1.1 of \cite{CR14}, with $r=k$, $n=d$ and all exponents equal to $1$, bounds the M\"obius sum by $2kd\,p^{d-1/2}+3kd^2p^{d-1}$. Summing over the $p-1$ values of $c$,
+\[
+|S_d|\le(p-1)\big(2kd\,p^{d-1/2}+3kd^2p^{d-1}+kp^{d-1}\big)\le 2kd\,p^{d+1/2}+(3kd^2+k)p^d .
+\]
+Since $\sum_{d\le m-1}p^{d+1/2}\le 2p^{m-1/2}$ and $\sum_{d\le m-1}p^d\le 2p^{m-1}$, dividing by $p^m$ and using $p^{2-m}\le p^{-1}$ for $m\ge3$ gives the bound.
+\end{proof}
+
+
+
+\subsection*{Data availability}
+The Lean formalization is available at \url{https://github.com/anaxia-research/chawla-rh}. The script \texttt{chowla\_checks.py} in the supplementary files checks the values of Theorems~\ref{thm:tq4} and~\ref{thm:tq4half}, the local factors in the proof of Proposition~\ref{prop:trunc}, and the constructions of Theorem~\ref{thm:barrier} and Proposition~\ref{prop:norate} on finite ranges.
+
+\subsection*{Funding}
+None.
+
+\subsection*{Conflicts of interest}
+None.
+
+{\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{Cho65} S. Chowla, \emph{The Riemann Hypothesis and Hilbert's Tenth Problem}, Mathematics and Its Applications, vol.~4, Gordon and Breach, New York, 1965.
+
+\bibitem{dMU21} L. de Moura and S. Ullrich, \emph{The Lean~4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. \textbf{12699}, Springer, 2021, 625--635. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}
+
+\bibitem{FI10} J. Friedlander and H. Iwaniec, \emph{Opera de Cribro}, American Mathematical Society Colloquium Publications \textbf{57}, American Mathematical Society, Providence, RI, 2010. \href{https://doi.org/10.1090/coll/057}{doi:10.1090/coll/057}
+
+\bibitem{HR21} H. A. Helfgott and M. Radziwiłł, \emph{Expansion, divisibility and parity}, preprint (2021), \href{https://arxiv.org/abs/2103.06853}{arXiv:2103.06853}.
+
+\bibitem{Mathlib20} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, 2020, 367--381. \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}
+
+\bibitem{Mor26a} J. Moreno, \emph{An unconditional proof of the Chowla conjecture via exact $2$-adic profile decomposition and statewise tail decoupling}, preprint, ResearchGate, May 2026.
+
+\bibitem{Mor26b} J. Moreno Borrallo, \emph{Multiplicative dispersion and the two-point Chowla conjecture}, preprint, ResearchGate, July 2026.
+
+\bibitem{MR16} K. Matomäki and M. Radziwiłł, \emph{Multiplicative functions in short intervals}, Ann. of Math. (2) \textbf{183} (2016), 1015--1056. \href{https://doi.org/10.4007/annals.2016.183.3.6}{doi:10.4007/annals.2016.183.3.6}
+
+\bibitem{MRT15} K. Matomäki, M. Radziwiłł and T. Tao, \emph{An averaged form of Chowla's conjecture}, Algebra Number Theory \textbf{9} (2015), 2167--2196. \href{https://doi.org/10.2140/ant.2015.9.2167}{doi:10.2140/ant.2015.9.2167}
+
+\bibitem{MRT16} K. Matomäki, M. Radziwiłł and T. Tao, \emph{Sign patterns of the Liouville and Möbius functions}, Forum Math. Sigma \textbf{4} (2016), e14. \href{https://doi.org/10.1017/fms.2016.6}{doi:10.1017/fms.2016.6}
+
+\bibitem{MV07} H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number Theory I: Classical Theory}, Cambridge Studies in Advanced Mathematics \textbf{97}, Cambridge University Press, 2007. \href{https://doi.org/10.1017/CBO9780511618314}{doi:10.1017/CBO9780511618314}
+
+\bibitem{KLRT23} A. Kanigowski, M. Lemańczyk, F. K. Richter and J. Teräväinen, \emph{On the local Fourier uniformity problem for small sets}, preprint (2023), \href{https://arxiv.org/abs/2310.05528}{arXiv:2310.05528}.
+
+\bibitem{MRT20} K. Matomäki, M. Radziwiłł and T. Tao, \emph{Fourier uniformity of bounded multiplicative functions in short intervals on average}, Invent. Math. \textbf{220} (2020), 1--58. \href{https://doi.org/10.1007/s00222-019-00926-w}{doi:10.1007/s00222-019-00926-w}
+
+\bibitem{OAI26b} OpenAI, \emph{The extended Riemann hypothesis for Dedekind zeta functions}, OpenAI Math Release, preprint, 11 December 2026.
+
+\bibitem{OAI26} OpenAI, \emph{Ordinary two-point correlations of multiplicative functions}, preprint, 24 September 2026. \url{https://raw.githubusercontent.com/openai/math/main/preprints/Ordinary-two-point-correlations-of-multiplicative-functions-September-24-2026/final.pdf}
+
+\bibitem{Sar11} P. Sarnak, \emph{Three lectures on the Möbius function, randomness and dynamics}, IAS lecture notes, 2009. \url{http://publications.ias.edu/sites/default/files/MobiusFunctionsLectures(2).pdf}
+
+\bibitem{Tao16} T. Tao, \emph{The logarithmically averaged Chowla and Elliott conjectures for two-point correlations}, Forum Math. Pi \textbf{4} (2016), e8. \href{https://doi.org/10.1017/fmp.2016.6}{doi:10.1017/fmp.2016.6}
+
+\bibitem{TT18} T. Tao and J. Teräväinen, \emph{Odd order cases of the logarithmically averaged Chowla conjecture}, J. Théor. Nombres Bordeaux \textbf{30} (2018), 997--1015. \href{https://doi.org/10.5802/jtnb.1062}{doi:10.5802/jtnb.1062}
+
+\bibitem{TT19} T. Tao and J. Teräväinen, \emph{The structure of logarithmically averaged correlations of multiplicative functions, with applications to the Chowla and Elliott conjectures}, Duke Math. J. \textbf{168} (2019), 1977--2027. \href{https://doi.org/10.1215/00127094-2019-0002}{doi:10.1215/00127094-2019-0002}
+
+\bibitem{Tit86} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2nd ed., revised by D. R. Heath-Brown, Oxford University Press, 1986.
+
+\bibitem{SS22} W. Sawin and M. Shusterman, \emph{On the Chowla and twin primes conjectures over $\mathbb F_q[T]$}, Ann. of Math. (2) \textbf{196} (2022), 457--506. \href{https://doi.org/10.4007/annals.2022.196.2.1}{doi:10.4007/annals.2022.196.2.1}
+
+\bibitem{SS22b} W. Sawin and M. Shusterman, \emph{M\"obius cancellation on polynomial sequences and the quadratic Bateman--Horn conjecture over function fields}, Invent. Math. \textbf{229} (2022). \href{https://arxiv.org/abs/2008.09905}{arXiv:2008.09905}.
+
+\bibitem{Voj26} V. Vojdanovski, \emph{Ordinary Chowla correlations of all orders}, preprint, hexagon:2612.02033v2, 2026.
+
+\bibitem{Wal23} M. N. Walsh, \emph{Stability under scaling in the local phases of multiplicative functions}, preprint (2023), \href{https://arxiv.org/abs/2310.07873}{arXiv:2310.07873}.
+\bibitem{CR14} A. Carmon and Z. Rudnick, \emph{The autocorrelation of the M\"obius function and Chowla's conjecture for the rational function field}, Q. J. Math. \textbf{65} (2014), 53--61. \href{https://doi.org/10.1093/qmath/has047}{doi:10.1093/qmath/has047}
+
+\bibitem{Ros02} M. Rosen, \emph{Number Theory in Function Fields}, Graduate Texts in Mathematics, vol.~210, Springer, New York, 2002. \href{https://doi.org/10.1007/978-1-4757-6046-0}{doi:10.1007/978-1-4757-6046-0}
+\end{thebibliography}
+}
+\end{document}
